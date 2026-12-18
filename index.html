@@ -11,7 +11,9 @@
       theme: {
         extend: {
           colors: {
-            obsidian: { 950: '#060608', 900: '#0c0c10', 800: '#15151d', 700: '#22222e' },
+            void: '#050507',
+            surface: '#101016',
+            panel: '#171720',
             gold: { 300: '#fde047', 400: '#facc15', 500: '#eab308' }
           }
         }
@@ -19,239 +21,258 @@
     };
   </script>
   <style>
-    body { font-family: Tahoma, Vazirmatn, sans-serif; background: #060608; color: #f4f4f6; }
-    .card { background: #121219; border: 1px solid rgba(250, 204, 21, 0.22); }
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: #050507;
+      color: #f4f4f6;
+      background-image: radial-gradient(circle at 50% 0%, rgba(250,204,21,0.12), transparent 45%);
+    }
+    .box { background: rgba(20, 20, 29, 0.92); border: 1px solid rgba(250,204,21,0.22); }
+    .modal-bg { background: rgba(0,0,0,0.78); backdrop-filter: blur(8px); }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col pb-20 sm:pb-8">
 
-  <!-- هدر ساده و تمیز -->
-  <header class="sticky top-0 z-30 bg-obsidian-900/95 border-b border-gold-500/25 px-4 py-3">
+  <!-- نوار بالا -->
+  <header class="sticky top-0 z-30 bg-void/90 backdrop-blur-md border-b border-gold-400/20 px-4 py-3">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <img src="icon-512.png" onerror="this.style.display='none'" class="w-10 h-10 rounded-xl border border-gold-400/50 object-cover" />
-        <div>
-          <h1 class="text-base font-extrabold text-gold-400 leading-tight">باشگاه ضرب بمانی</h1>
-          <p class="text-[11px] text-zinc-400">پایه سوم دبستان سنجانی بمانی</p>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="icon-512.png" onerror="this.style.display='none'" class="w-10 h-10 rounded-2xl border border-gold-400/50 object-cover shrink-0" />
+        <div class="truncate">
+          <div class="text-sm sm:text-base font-black text-gold-400 truncate">باشگاه ضرب بمانی</div>
+          <div class="text-[10px] text-zinc-400 truncate">دبستان سنجانی بمانی • پایه سوم</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <span id="dbBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-950 text-amber-300 border border-amber-500/30">
-          در حال اتصال...
-        </span>
-        <button id="btnLogout" onclick="logoutNow()" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-red-950/80 text-red-200 border border-red-500/40">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openCloudModal()" id="cloudBtn" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/40">
+          ⚙ اتصال آنلاین
+        </button>
+        <button id="logoutBtn" onclick="logoutApp()" class="hidden px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-red-950/90 text-red-200 border border-red-500/40">
           خروج
         </button>
       </div>
     </div>
   </header>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-5">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-4 space-y-4">
 
     <!-- صفحه ورود / ثبت‌نام -->
-    <section id="authSection" class="max-w-xl mx-auto card rounded-3xl p-5 space-y-5">
-      <div class="grid grid-cols-3 gap-1.5 bg-obsidian-950 p-1 rounded-2xl border border-zinc-800">
-        <button id="tabBtnLogin" onclick="switchTab('login')" class="py-2 rounded-xl text-xs font-extrabold bg-gold-400 text-black">ورود سریع</button>
-        <button id="tabBtnReg" onclick="switchTab('reg')" class="py-2 rounded-xl text-xs font-bold text-zinc-300">ثبت‌نام جدید</button>
-        <button id="tabBtnTeacher" onclick="switchTab('teacher')" class="py-2 rounded-xl text-xs font-bold text-zinc-300">ورود معلم</button>
+    <section id="authView" class="max-w-xl mx-auto box rounded-3xl p-5 space-y-4">
+      <div class="text-center space-y-1">
+        <h1 class="text-xl font-black text-gold-400">ورود سریع به کلاس</h1>
+        <p class="text-xs text-zinc-400">روی عکس خودت بزن یا حساب جدید بساز</p>
       </div>
 
-      <!-- ورود سریع دانش‌آموز با عکس -->
-      <div id="tabLogin" class="space-y-4">
-        <h2 class="text-sm font-bold text-gold-300">روی عکس خودت بزن تا سریع وارد شوی:</h2>
-        <div id="quickLoginGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <p class="col-span-full text-xs text-zinc-400 text-center py-4">هنوز دانش‌آموزی ثبت‌نام نکرده است.</p>
-        </div>
+      <div class="grid grid-cols-3 gap-1.5 bg-void p-1 rounded-2xl border border-zinc-800">
+        <button id="tLogin" onclick="setAuthMode('login')" class="py-2 rounded-xl text-xs font-black bg-gold-400 text-black">ورود سریع</button>
+        <button id="tReg" onclick="setAuthMode('reg')" class="py-2 rounded-xl text-xs font-bold text-zinc-300">ثبت‌نام</button>
+        <button id="tTeacher" onclick="setAuthMode('teacher')" class="py-2 rounded-xl text-xs font-bold text-zinc-300">معلم</button>
+      </div>
 
-        <div class="border-t border-zinc-800 pt-3 space-y-2">
-          <p class="text-[11px] text-zinc-400">یا با نام / کد وارد شو:</p>
-          <div class="flex gap-2">
-            <input id="manualCodeInput" type="text" placeholder="کد یا نام دانش‌آموز" class="flex-1 rounded-xl bg-obsidian-950 border border-zinc-700 px-3 py-2 text-xs text-white" />
-            <button onclick="manualStudentLogin()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gold-400 text-black">ورود</button>
+      <!-- ورود سریع با عکس -->
+      <div id="mLogin" class="space-y-3">
+        <div id="avatarLoginGrid" class="grid grid-cols-3 gap-2.5"></div>
+        <div class="flex gap-2 pt-1">
+          <input id="quickCode" type="text" placeholder="یا کد / نام دانش‌آموز" class="flex-1 rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
+          <button onclick="loginByCode()" class="px-4 py-2 rounded-xl text-xs font-black bg-gold-400 text-black">ورود</button>
+        </div>
+      </div>
+
+      <!-- ثبت‌نام با عکس اجباری -->
+      <div id="mReg" class="hidden space-y-3">
+        <input id="regName" type="text" placeholder="نام و نام خانوادگی دانش‌آموز" class="w-full rounded-xl bg-void border border-zinc-700 px-3.5 py-2.5 text-sm text-white" />
+        <input id="regCode" type="text" placeholder="کد دانش‌آموزی (اختیاری)" class="w-full rounded-xl bg-void border border-zinc-700 px-3.5 py-2.5 text-sm text-white" />
+        <div class="bg-void border border-dashed border-gold-400/50 rounded-2xl p-3 flex items-center gap-3">
+          <img id="regPreview" class="hidden w-14 h-14 rounded-2xl object-cover border-2 border-gold-400" />
+          <div class="flex-1">
+            <div class="text-xs font-bold text-gold-300 mb-1">عکس پروفایل (اجباری)</div>
+            <input type="file" accept="image/*" onchange="pickRegPhoto(event)" class="text-[11px] text-zinc-300 w-full" />
           </div>
         </div>
+        <button onclick="registerStudent()" class="w-full py-3 rounded-2xl text-sm font-black bg-gold-400 text-black">ثبت‌نام و ورود</button>
       </div>
 
-      <!-- ثبت‌نام دانش‌آموز جدید (منوط به عکس پروفایل) -->
-      <div id="tabReg" class="hidden space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-zinc-300 mb-1">نام و نام خانوادگی دانش‌آموز</label>
-          <input id="regName" type="text" placeholder="مثلاً: امیرعلی رضایی" class="w-full rounded-xl bg-obsidian-950 border border-zinc-700 px-3.5 py-2.5 text-sm text-white" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-zinc-300 mb-1">کد دانش‌آموزی (اختیاری)</label>
-          <input id="regCode" type="text" placeholder="مثلاً: 101" class="w-full rounded-xl bg-obsidian-950 border border-zinc-700 px-3.5 py-2.5 text-sm text-white" />
-        </div>
-        <div class="space-y-2">
-          <label class="block text-xs font-bold text-gold-300">عکس پروفایل (اجباری برای ثبت‌نام):</label>
-          <div class="flex items-center gap-3">
-            <img id="regPhotoPreview" class="hidden w-16 h-16 rounded-2xl object-cover border-2 border-gold-400" />
-            <input id="regPhotoInput" type="file" accept="image/*" onchange="handlePhotoPick(event)" class="text-xs text-zinc-300 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-400 file:text-black" />
-          </div>
-        </div>
-        <button onclick="registerStudent()" class="w-full py-3 rounded-2xl font-extrabold text-sm bg-gold-400 text-black">ثبت‌نام و ورود</button>
-      </div>
-
-      <!-- ورود امن معلم (ورود سریع با ذخیره رمز فقط در گوشی معلم) -->
-      <div id="tabTeacher" class="hidden space-y-4">
-        <p class="text-xs text-zinc-400">برای جلوگیری از ورود دانش‌آموزان، رمز معلم اجباری است.</p>
-        <input id="teacherPass" type="password" placeholder="رمز ورود معلم (پیش‌فرض: 1234)" class="w-full rounded-xl bg-obsidian-950 border border-zinc-700 px-3.5 py-2.5 text-sm text-white" />
+      <!-- ورود امن معلم -->
+      <div id="mTeacher" class="hidden space-y-3">
+        <input id="teacherPass" type="password" placeholder="رمز معلم (پیش‌فرض: 1234)" class="w-full rounded-xl bg-void border border-zinc-700 px-3.5 py-2.5 text-sm text-white" />
         <label class="flex items-center gap-2 text-xs text-zinc-300">
-          <input id="rememberTeacher" type="checkbox" class="rounded accent-gold-400" />
-          ورود سریع معلم در همین گوشی
+          <input id="teacherFast" type="checkbox" class="accent-gold-400" />
+          ورود سریع معلم روی همین گوشی
         </label>
-        <button onclick="loginTeacher()" class="w-full py-3 rounded-2xl font-extrabold text-sm bg-gold-400 text-black">ورود به پنل معلم</button>
+        <button onclick="loginTeacher()" class="w-full py-3 rounded-2xl text-sm font-black bg-gold-400 text-black">ورود به پنل معلم</button>
       </div>
     </section>
 
-    <!-- پنل دانش‌آموز (ساده و کاربردی) -->
-    <section id="studentSection" class="hidden space-y-4">
-      <div class="card rounded-3xl p-4 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <img id="stProfileImg" class="w-14 h-14 rounded-2xl object-cover border-2 border-gold-400" />
-          <div>
-            <h2 id="stNameTitle" class="text-lg font-extrabold text-white">سلام!</h2>
-            <p id="stSubInfo" class="text-xs text-zinc-400">کد: -</p>
+    <!-- پنل دانش‌آموز -->
+    <section id="studentView" class="hidden space-y-4">
+      <div class="box rounded-3xl p-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="stImg" class="w-14 h-14 rounded-2xl object-cover border-2 border-gold-400 shrink-0" />
+          <div class="min-w-0">
+            <div id="stTitle" class="text-base font-black text-white truncate">سلام!</div>
+            <div id="stMeta" class="text-[11px] text-zinc-400 truncate">کد: -</div>
           </div>
         </div>
-        <div class="text-left text-xs space-y-1">
-          <div class="text-amber-300 font-bold">کارت تلاش: <span id="stEfforts">0</span></div>
-          <div class="text-gold-300 font-bold">ستاره: <span id="stStars">0</span> | نشان: <span id="stBadges">0</span></div>
+        <div class="flex gap-1.5 shrink-0 text-center">
+          <div class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30">
+            <div class="text-[10px] text-amber-200">تلاش</div>
+            <div id="stEffort" class="text-sm font-black text-amber-300">0</div>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-gold-500/15 border border-gold-400/30">
+            <div class="text-[10px] text-gold-200">ستاره</div>
+            <div id="stStar" class="text-sm font-black text-gold-300">0</div>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30">
+            <div class="text-[10px] text-emerald-200">نشان</div>
+            <div id="stBadge" class="text-sm font-black text-emerald-300">0</div>
+          </div>
         </div>
       </div>
 
-      <!-- آزمون زنده معلم -->
-      <div id="liveExamBox" class="hidden card border-2 border-gold-400 rounded-3xl p-4 space-y-3">
-        <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
-          <h3 id="examHeading" class="text-sm font-extrabold text-gold-300">آزمون زنده</h3>
-          <span id="examTimer" class="px-3 py-1 rounded-xl bg-gold-400 text-black font-black text-sm">00:00</span>
+      <!-- آزمون زنده -->
+      <div id="stExamCard" class="hidden box border-2 border-gold-400 rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div id="stExamTitle" class="text-sm font-black text-gold-300">آزمون زنده</div>
+          <span id="stExamTimer" class="px-3 py-1 rounded-xl bg-gold-400 text-black font-black text-xs">01:30</span>
         </div>
-        <div id="examQuestions" class="grid sm:grid-cols-2 gap-2.5"></div>
-        <button onclick="submitExam()" class="w-full py-3 rounded-2xl font-extrabold text-sm bg-gold-400 text-black">ثبت پاسخ‌ها</button>
+        <div id="stExamList" class="grid sm:grid-cols-2 gap-2"></div>
+        <button onclick="submitExam()" class="w-full py-3 rounded-2xl text-sm font-black bg-gold-400 text-black">ثبت پاسخ‌ها</button>
       </div>
 
-      <!-- تمرین آزاد با انتخاب عدد ۱ تا ۹ -->
-      <div class="card rounded-3xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-extrabold text-gold-400">تمرین جدول ضرب (انتخاب عدد ۱ تا ۹)</h3>
-          <select id="practiceDigitSelect" onchange="nextPractice()" class="rounded-xl bg-obsidian-950 border border-zinc-700 px-3 py-1.5 text-xs text-white">
-            <option value="0">همه اعداد ۱ تا ۹</option>
-            <option value="1">فقط عدد ۱</option>
-            <option value="2">فقط عدد ۲</option>
-            <option value="3">فقط عدد ۳</option>
-            <option value="4">فقط عدد ۴</option>
-            <option value="5">فقط عدد ۵</option>
-            <option value="6">فقط عدد ۶</option>
-            <option value="7">فقط عدد ۷</option>
-            <option value="8">فقط عدد ۸</option>
-            <option value="9">فقط عدد ۹</option>
+      <!-- تب‌های دانش‌آموز -->
+      <div id="stTabPractice" class="box rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-black text-gold-400">تمرین ضرب (۱ تا ۹)</span>
+          <select id="stDigit" onchange="nextQ()" class="rounded-xl bg-void border border-zinc-700 px-3 py-1.5 text-xs text-white">
+            <option value="0">همه ۱ تا ۹</option>
+            <option value="1">جدول ۱</option><option value="2">جدول ۲</option><option value="3">جدول ۳</option>
+            <option value="4">جدول ۴</option><option value="5">جدول ۵</option><option value="6">جدول ۶</option>
+            <option value="7">جدول ۷</option><option value="8">جدول ۸</option><option value="9">جدول ۹</option>
           </select>
         </div>
-        <div class="bg-obsidian-950 rounded-2xl p-4 text-center space-y-3">
-          <div id="practiceQ" class="text-3xl font-black text-gold-400" dir="ltr">7 × 8 = ?</div>
+        <div class="bg-void rounded-2xl p-5 text-center space-y-3">
+          <div id="stQText" class="text-4xl font-black text-gold-400" dir="ltr">6 × 7 = ?</div>
           <div class="flex justify-center gap-2">
-            <input id="practiceAns" type="number" onkeydown="if(event.key==='Enter') checkPractice()" placeholder="جواب" class="w-28 rounded-xl bg-obsidian-800 border border-zinc-700 px-3 py-2 text-center font-bold text-white" />
-            <button onclick="checkPractice()" class="px-5 py-2 rounded-xl text-xs font-extrabold bg-gold-400 text-black">بررسی</button>
+            <input id="stQAns" type="number" onkeydown="if(event.key==='Enter') checkQ()" placeholder="جواب" class="w-28 rounded-xl bg-panel border border-zinc-700 px-3 py-2 text-center text-lg font-black text-white" />
+            <button onclick="checkQ()" class="px-5 py-2 rounded-xl text-xs font-black bg-gold-400 text-black">ثبت</button>
           </div>
-          <div id="practiceMsg" class="text-xs font-bold min-h-[18px]"></div>
+          <div id="stQMsg" class="text-xs font-bold min-h-[18px]"></div>
         </div>
       </div>
 
-      <!-- پیام‌رسان -->
-      <div class="card rounded-3xl p-4 space-y-2.5">
-        <h3 class="text-sm font-extrabold text-gold-400">پیام‌رسان کلاس</h3>
-        <div id="stChatFeed" class="h-40 overflow-y-auto bg-obsidian-950 rounded-2xl p-3 space-y-2 text-xs"></div>
+      <div id="stTabChat" class="hidden box rounded-3xl p-4 space-y-3">
+        <div class="text-sm font-black text-gold-400">گفت‌وگو با کلاس</div>
+        <div id="stChatBox" class="h-56 overflow-y-auto bg-void rounded-2xl p-3 space-y-2 text-xs"></div>
         <div class="flex gap-2">
-          <input id="stChatInput" type="text" placeholder="پیام خود را بنویس..." class="flex-1 rounded-xl bg-obsidian-950 border border-zinc-700 px-3 py-2 text-xs text-white" />
-          <button onclick="sendMsg('student')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gold-400 text-black">ارسال</button>
+          <input id="stChatInp" type="text" onkeydown="if(event.key==='Enter') sendMsg('student')" placeholder="پیام بنویس..." class="flex-1 rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
+          <button onclick="sendMsg('student')" class="px-4 py-2 rounded-xl text-xs font-black bg-gold-400 text-black">ارسال</button>
         </div>
       </div>
     </section>
 
-    <!-- پنل معلم (خلوت، امن و کاربردی) -->
-    <section id="teacherSection" class="hidden space-y-4">
-      <div class="card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+    <!-- پنل معلم -->
+    <section id="teacherView" class="hidden space-y-4">
+      <div class="box rounded-3xl p-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-lg font-extrabold text-gold-400">پنل مدیریت معلم</h2>
-          <p id="teacherQuickStats" class="text-xs text-zinc-400">کل: 0 | آنلاین: 0</p>
+          <div class="text-base font-black text-gold-400">میز کار معلم</div>
+          <div id="tcStats" class="text-xs text-zinc-400">۰ دانش‌آموز</div>
         </div>
-        <button onclick="copyReport()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gold-400 text-black">کپی گزارش نمرات</button>
+        <button onclick="copyReport()" class="px-4 py-2 rounded-xl text-xs font-black bg-gold-400 text-black">کپی گزارش</button>
       </div>
 
-      <!-- طرح آزمون با تاکید روی اعداد ۱ تا ۹ -->
-      <div class="card rounded-3xl p-4 space-y-3">
-        <h3 class="text-sm font-extrabold text-gold-400">طرح آزمون زنده (تاکید روی اعداد ۱ تا ۹)</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <input id="examTitleCfg" type="text" value="آزمون جدول ضرب" class="rounded-xl bg-obsidian-950 border border-zinc-700 px-3 py-2 text-xs text-white" />
-          <input id="examCountCfg" type="number" min="4" max="25" value="10" placeholder="تعداد سوال" class="rounded-xl bg-obsidian-950 border border-zinc-700 px-3 py-2 text-xs text-white" />
-          <input id="examSecCfg" type="number" min="20" max="600" value="90" placeholder="زمان (ثانیه)" class="rounded-xl bg-obsidian-950 border border-zinc-700 px-3 py-2 text-xs text-white" />
+      <div id="tcTabExam" class="box rounded-3xl p-4 space-y-3">
+        <div class="text-sm font-black text-gold-400">آزمون زنده با تاکید بر ۱ تا ۹</div>
+        <div class="grid grid-cols-3 gap-2">
+          <input id="tcTitle" type="text" value="آزمون ضرب" class="rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
+          <input id="tcCount" type="number" value="10" class="rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
+          <input id="tcSec" type="number" value="90" class="rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
         </div>
-        <div>
-          <p class="text-[11px] text-zinc-300 mb-1.5">اعداد مورد تاکید در آزمون را لمس کنید:</p>
-          <div id="focusDigitsRow" class="flex flex-wrap gap-1.5"></div>
-        </div>
+        <div id="tcDigits" class="flex flex-wrap gap-1.5"></div>
         <div class="flex gap-2">
-          <button onclick="publishExam()" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-gold-400 text-black">شروع آزمون زنده</button>
-          <button onclick="stopExam()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-obsidian-800 text-zinc-200 border border-zinc-700">توقف</button>
+          <button onclick="startExam()" class="flex-1 py-2.5 rounded-xl text-xs font-black bg-gold-400 text-black">شروع آزمون</button>
+          <button onclick="stopExam()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-panel text-zinc-200 border border-zinc-700">توقف</button>
         </div>
       </div>
 
-      <!-- لیست دانش‌آموزان + انتخاب و پاداش‌دهی سریع -->
-      <div class="card rounded-3xl p-4 space-y-3">
-        <h3 class="text-sm font-extrabold text-gold-400">دانش‌آموزان، نمرات و پاداش‌دهی</h3>
-        <div id="teacherStudentList" class="space-y-2.5"></div>
+      <div id="tcTabRoster" class="box rounded-3xl p-4 space-y-2.5">
+        <div class="text-sm font-black text-gold-400">دانش‌آموزان و پاداش‌دهی</div>
+        <div id="tcRoster" class="space-y-2"></div>
       </div>
 
-      <!-- پیام‌رسان معلم -->
-      <div class="card rounded-3xl p-4 space-y-2.5">
-        <h3 class="text-sm font-extrabold text-gold-400">پیام‌رسان کلاس</h3>
-        <div id="tcChatFeed" class="h-40 overflow-y-auto bg-obsidian-950 rounded-2xl p-3 space-y-2 text-xs"></div>
+      <div id="tcTabChat" class="hidden box rounded-3xl p-4 space-y-3">
+        <div class="text-sm font-black text-gold-400">پیام‌رسان کلاس</div>
+        <div id="tcChatBox" class="h-56 overflow-y-auto bg-void rounded-2xl p-3 space-y-2 text-xs"></div>
         <div class="flex gap-2">
-          <input id="tcChatInput" type="text" placeholder="پیام برای دانش‌آموزان..." class="flex-1 rounded-xl bg-obsidian-950 border border-zinc-700 px-3 py-2 text-xs text-white" />
-          <button onclick="sendMsg('teacher')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gold-400 text-black">ارسال</button>
+          <input id="tcChatInp" type="text" onkeydown="if(event.key==='Enter') sendMsg('teacher')" placeholder="پیام برای کلاس..." class="flex-1 rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
+          <button onclick="sendMsg('teacher')" class="px-4 py-2 rounded-xl text-xs font-black bg-gold-400 text-black">ارسال</button>
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- نوار ناوبری پایین گوشی -->
+  <nav id="bottomNavStudent" class="hidden fixed bottom-0 inset-x-0 z-30 bg-void/95 border-t border-gold-400/20 px-4 py-2">
+    <div class="max-w-md mx-auto grid grid-cols-2 gap-2">
+      <button onclick="switchStudentTab('practice')" id="navStPractice" class="py-2 rounded-xl text-xs font-black bg-gold-400 text-black">تمرین و آزمون</button>
+      <button onclick="switchStudentTab('chat')" id="navStChat" class="py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300">پیام‌رسان</button>
+    </div>
+  </nav>
+
+  <nav id="bottomNavTeacher" class="hidden fixed bottom-0 inset-x-0 z-30 bg-void/95 border-t border-gold-400/20 px-4 py-2">
+    <div class="max-w-md mx-auto grid grid-cols-3 gap-1.5">
+      <button onclick="switchTeacherTab('exam')" id="navTcExam" class="py-2 rounded-xl text-xs font-black bg-gold-400 text-black">آزمون</button>
+      <button onclick="switchTeacherTab('roster')" id="navTcRoster" class="py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300">دانش‌آموزان</button>
+      <button onclick="switchTeacherTab('chat')" id="navTcChat" class="py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300">پیام</button>
+    </div>
+  </nav>
+
+  <!-- پنجره تنظیم اتصال آنلاین Firebase (ذخیره در گوشی بدون نیاز به ویرایش کد) -->
+  <div id="cloudModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4">
+    <div class="box rounded-3xl max-w-md w-full p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-black text-gold-400">اتصال آنلاین Firebase</h3>
+        <button onclick="closeCloudModal()" class="text-xs text-zinc-400">✕</button>
+      </div>
+      <p class="text-[11px] text-zinc-400">JSON تنظیمات پروژه را بچسبانید یا فیلدها را پر کنید تا در همه گوشی‌ها همگام شود.</p>
+      <textarea id="cfgJsonInput" rows="5" placeholder='{"apiKey":"...","projectId":"..."}' class="w-full rounded-xl bg-void border border-zinc-700 p-3 text-xs text-white" dir="ltr"></textarea>
+      <div class="flex gap-2">
+        <button onclick="saveCloudConfig()" class="flex-1 py-2.5 rounded-xl text-xs font-black bg-gold-400 text-black">ذخیره و اتصال</button>
+        <button onclick="clearCloudConfig()" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-panel text-zinc-300 border border-zinc-700">پاک کردن</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // مقادیر واقعی firebaseConfig پروژه خودتان را اینجا وارد کنید:
-    const firebaseConfig = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
-    };
-
     const TEACHER_PASS = "1234";
-    const STATE_KEY = "sanjani_mult_club_state_v3";
-    const SESSION_KEY = "sanjani_mult_club_session_v3";
+    const CFG_KEY = "bamani_firebase_cfg_v1";
+    const STATE_KEY = "bamani_club_state_v4";
+    const SESSION_KEY = "bamani_club_session_v4";
     const ROOM = ["classrooms", "sanjani_grade3_room"];
 
     let db = null;
-    let isOnline = false;
-    let pickedPhotoDataUrl = "";
+    let online = false;
+    let regPhoto = "";
     let focusDigits = [1,2,3,4,5,6,7,8,9];
-    let currentPractice = { a: 7, b: 8 };
-    let liveQuestions = [];
-    let examTimerInt = null;
-    let examSeconds = 0;
-    let lastExamStamp = "";
+    let qPair = { a: 6, b: 7 };
+    let examQs = [];
+    let examInt = null;
+    let examSec = 0;
+    let examStamp = "";
 
     let state = loadState();
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STATE_KEY);
-        if (!raw) return { students: {}, messages: [], exam: { active: false, title: "آزمون جدول ضرب", count: 10, duration: 90, digits: [1,2,3,4,5,6,7,8,9], publishedAt: 0 } };
-        return JSON.parse(raw);
+        const r = localStorage.getItem(STATE_KEY);
+        if (!r) return { students: {}, messages: [], exam: { active: false, digits: [1,2,3,4,5,6,7,8,9], publishedAt: 0 } };
+        return JSON.parse(r);
       } catch {
         return { students: {}, messages: [], exam: { active: false, digits: [1,2,3,4,5,6,7,8,9], publishedAt: 0 } };
       }
@@ -261,10 +282,10 @@
       localStorage.setItem(STATE_KEY, JSON.stringify(state));
     }
 
-    async function syncCloud() {
+    async function syncAll() {
       saveState();
       render();
-      if (isOnline && db) {
+      if (online && db) {
         try {
           await setDoc(doc(db, ROOM[0], ROOM[1]), {
             students: state.students,
@@ -276,18 +297,25 @@
       }
     }
 
-    function initFirebase() {
-      const badge = document.getElementById("dbBadge");
-      if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
-        badge.textContent = "حالت محلی";
+    function getSavedConfig() {
+      try { return JSON.parse(localStorage.getItem(CFG_KEY) || "null"); } catch { return null; }
+    }
+
+    function connectCloud() {
+      const btn = document.getElementById("cloudBtn");
+      const cfg = getSavedConfig();
+      if (!cfg?.apiKey || !cfg?.projectId) {
+        online = false;
+        btn.textContent = "⚙ محلی (اتصال)";
+        btn.className = "px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/40";
         return;
       }
       try {
-        const app = initializeApp(firebaseConfig);
+        const app = initializeApp(cfg, "bamani_app_" + cfg.projectId);
         db = getFirestore(app);
-        isOnline = true;
-        badge.textContent = "آنلاین";
-        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-500/40";
+        online = true;
+        btn.textContent = "● آنلاین";
+        btn.className = "px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-950 text-emerald-300 border border-emerald-500/40";
         onSnapshot(doc(db, ROOM[0], ROOM[1]), (snap) => {
           if (snap.exists()) {
             const d = snap.data();
@@ -299,309 +327,323 @@
           }
         });
       } catch {
-        badge.textContent = "خطای اتصال";
+        online = false;
+        btn.textContent = "⚠ خطای اتصال";
       }
     }
+
+    window.openCloudModal = function() {
+      const cfg = getSavedConfig();
+      document.getElementById("cfgJsonInput").value = cfg ? JSON.stringify(cfg, null, 2) : "";
+      document.getElementById("cloudModal").classList.remove("hidden");
+    };
+    window.closeCloudModal = function() {
+      document.getElementById("cloudModal").classList.add("hidden");
+    };
+    window.saveCloudConfig = function() {
+      const raw = document.getElementById("cfgJsonInput").value.trim();
+      const match = raw.match(/\{[\s\S]*\}/);
+      if (!match) return alert("JSON معتبر نیست.");
+      const cleaned = match[0].replace(/(\w+)\s*:/g, '"$1":').replace(/'/g, '"');
+      try {
+        const parsed = JSON.parse(cleaned);
+        if (!parsed.apiKey || !parsed.projectId) return alert("apiKey و projectId لازم است.");
+        localStorage.setItem(CFG_KEY, JSON.stringify(parsed));
+        closeCloudModal();
+        connectCloud();
+        syncAll();
+      } catch {
+        alert("فرمت تنظیمات درست نیست.");
+      }
+    };
+    window.clearCloudConfig = function() {
+      localStorage.removeItem(CFG_KEY);
+      closeCloudModal();
+      connectCloud();
+    };
 
     function getSession() {
       try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch { return null; }
     }
 
-    window.switchTab = function(tab) {
-      ["login", "reg", "teacher"].forEach(t => {
-        document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
-        document.getElementById("tabBtn" + t[0].toUpperCase() + t.slice(1)).className =
-          t === tab ? "py-2 rounded-xl text-xs font-extrabold bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold text-zinc-300";
+    window.setAuthMode = function(mode) {
+      ["login", "reg", "teacher"].forEach(m => {
+        document.getElementById("m" + m[0].toUpperCase() + m.slice(1)).classList.toggle("hidden", m !== mode);
       });
+      document.getElementById("tLogin").className = mode === "login" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold text-zinc-300";
+      document.getElementById("tReg").className = mode === "reg" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold text-zinc-300";
+      document.getElementById("tTeacher").className = mode === "teacher" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold text-zinc-300";
     };
 
-    // فشرده‌سازی عکس پروفایل برای سرعت بالا در گوشی و Firestore
-    window.handlePhotoPick = function(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
+    window.pickRegPhoto = function(e) {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const size = 140;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, size, size);
-          pickedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.7);
-          const prev = document.getElementById("regPhotoPreview");
-          prev.src = pickedPhotoDataUrl;
-          prev.classList.remove("hidden");
+          const c = document.createElement("canvas");
+          c.width = 140; c.height = 140;
+          c.getContext("2d").drawImage(img, 0, 0, 140, 140);
+          regPhoto = c.toDataURL("image/jpeg", 0.72);
+          const p = document.getElementById("regPreview");
+          p.src = regPhoto;
+          p.classList.remove("hidden");
         };
-        img.src = e.target.result;
+        img.src = ev.target.result;
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(f);
     };
 
     window.registerStudent = async function() {
       const name = document.getElementById("regName").value.trim();
       const code = document.getElementById("regCode").value.trim() || String(Math.floor(100 + Math.random() * 899));
-      if (!name) return alert("نام دانش‌آموز را بنویسید.");
-      if (!pickedPhotoDataUrl) return alert("انتخاب عکس پروفایل برای ثبت‌نام اجباری است.");
-
+      if (!name) return alert("نام را بنویسید.");
+      if (!regPhoto) return alert("عکس پروفایل اجباری است.");
       const id = "st_" + code.replace(/[^a-zA-Z0-9_-]/g, "_");
-      state.students[id] = {
-        id, name, code, photo: pickedPhotoDataUrl, online: true,
-        lastScore: "-", effortCards: 0, stars: 0, badges: 0
-      };
+      state.students[id] = { id, name, code, photo: regPhoto, online: true, score: "-", effort: 0, stars: 0, badges: 0 };
       localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "student", studentId: id }));
-      await syncCloud();
+      await syncAll();
     };
 
-    window.quickLoginStudent = async function(id) {
-      const st = state.students[id];
-      if (!st) return;
-      st.online = true;
+    window.quickLogin = async function(id) {
+      if (!state.students[id]) return;
+      state.students[id].online = true;
       localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "student", studentId: id }));
-      await syncCloud();
+      await syncAll();
     };
 
-    window.manualStudentLogin = async function() {
-      const q = document.getElementById("manualCodeInput").value.trim();
-      if (!q) return;
-      const found = Object.values(state.students).find(st => st.code === q || st.name === q);
-      if (!found) return alert("دانش‌آموزی با این مشخصات پیدا نشد.");
-      await window.quickLoginStudent(found.id);
+    window.loginByCode = async function() {
+      const q = document.getElementById("quickCode").value.trim();
+      const found = Object.values(state.students).find(s => s.code === q || s.name === q);
+      if (!found) return alert("پیدا نشد.");
+      await window.quickLogin(found.id);
     };
 
     window.loginTeacher = function() {
-      const pass = document.getElementById("teacherPass").value.trim();
-      if (!pass || pass !== TEACHER_PASS) {
-        return alert("رمز معلم اشتباه است! دانش‌آموزان اجازه ورود به پنل معلم را ندارند.");
-      }
+      const p = document.getElementById("teacherPass").value.trim();
+      if (p !== TEACHER_PASS) return alert("رمز معلم اشتباه است.");
       localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "teacher" }));
       render();
     };
 
-    window.logoutNow = function() {
+    window.logoutApp = function() {
       const s = getSession();
-      clearInterval(examTimerInt);
-      lastExamStamp = "";
+      clearInterval(examInt);
+      examStamp = "";
       localStorage.removeItem(SESSION_KEY);
-      if (s?.role === "student" && s.studentId && state.students[s.studentId]) {
+      if (s?.role === "student" && state.students[s.studentId]) {
         state.students[s.studentId].online = false;
         saveState();
-        if (isOnline && db) {
-          setDoc(doc(db, ROOM[0], ROOM[1]), { students: state.students }, { merge: true }).catch(() => {});
-        }
+        if (online && db) setDoc(doc(db, ROOM[0], ROOM[1]), { students: state.students }, { merge: true }).catch(() => {});
       }
       render();
     };
 
-    function renderFocusDigits() {
-      const row = document.getElementById("focusDigitsRow");
-      if (!row) return;
-      row.innerHTML = [1,2,3,4,5,6,7,8,9].map(d => {
-        const active = focusDigits.includes(d);
-        return `<button type="button" onclick="toggleDigit(${d})" class="w-9 h-9 rounded-xl text-sm font-black ${active ? "bg-gold-400 text-black" : "bg-obsidian-950 text-zinc-400 border border-zinc-700"}">${d}</button>`;
-      }).join("");
-    }
-
-    window.toggleDigit = function(d) {
-      if (focusDigits.includes(d)) {
-        if (focusDigits.length > 1) focusDigits = focusDigits.filter(x => x !== d);
-      } else {
-        focusDigits.push(d);
-      }
-      renderFocusDigits();
+    window.switchStudentTab = function(tab) {
+      document.getElementById("stTabPractice").classList.toggle("hidden", tab !== "practice");
+      document.getElementById("stTabChat").classList.toggle("hidden", tab !== "chat");
+      document.getElementById("navStPractice").className = tab === "practice" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300";
+      document.getElementById("navStChat").className = tab === "chat" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300";
     };
 
-    window.publishExam = async function() {
+    window.switchTeacherTab = function(tab) {
+      document.getElementById("tcTabExam").classList.toggle("hidden", tab !== "exam");
+      document.getElementById("tcTabRoster").classList.toggle("hidden", tab !== "roster");
+      document.getElementById("tcTabChat").classList.toggle("hidden", tab !== "chat");
+      document.getElementById("navTcExam").className = tab === "exam" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300";
+      document.getElementById("navTcRoster").className = tab === "roster" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300";
+      document.getElementById("navTcChat").className = tab === "chat" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300";
+    };
+
+    function renderDigits() {
+      document.getElementById("tcDigits").innerHTML = [1,2,3,4,5,6,7,8,9].map(d =>
+        `<button onclick="toggleDigit(${d})" class="w-9 h-9 rounded-xl text-xs font-black ${focusDigits.includes(d) ? "bg-gold-400 text-black" : "bg-void text-zinc-400 border border-zinc-700"}">${d}</button>`
+      ).join("");
+    }
+    window.toggleDigit = function(d) {
+      if (focusDigits.includes(d)) { if (focusDigits.length > 1) focusDigits = focusDigits.filter(x => x !== d); }
+      else focusDigits.push(d);
+      renderDigits();
+    };
+
+    window.startExam = async function() {
       state.exam = {
         active: true,
-        title: document.getElementById("examTitleCfg").value.trim() || "آزمون جدول ضرب",
-        count: Math.max(4, Math.min(25, parseInt(document.getElementById("examCountCfg").value, 10) || 10)),
-        duration: Math.max(20, Math.min(600, parseInt(document.getElementById("examSecCfg").value, 10) || 90)),
+        title: document.getElementById("tcTitle").value.trim() || "آزمون ضرب",
+        count: Math.max(4, Math.min(25, parseInt(document.getElementById("tcCount").value, 10) || 10)),
+        duration: Math.max(20, Math.min(600, parseInt(document.getElementById("tcSec").value, 10) || 90)),
         digits: [...focusDigits],
         publishedAt: Date.now()
       };
-      await syncCloud();
-      alert("آزمون با تاکید روی اعداد انتخابی شروع شد.");
+      await syncAll();
+      alert("آزمون شروع شد.");
     };
-
     window.stopExam = async function() {
       state.exam.active = false;
-      await syncCloud();
+      await syncAll();
     };
 
-    function syncLiveExamUI() {
+    function syncExam() {
       const s = getSession();
-      const box = document.getElementById("liveExamBox");
+      const card = document.getElementById("stExamCard");
       if (s?.role !== "student" || !state.exam?.active) {
-        box.classList.add("hidden");
-        clearInterval(examTimerInt);
-        lastExamStamp = "";
-        return;
+        card.classList.add("hidden"); clearInterval(examInt); examStamp = ""; return;
       }
       const stamp = String(state.exam.publishedAt);
-      if (lastExamStamp === stamp) return;
-      lastExamStamp = stamp;
-
-      box.classList.remove("hidden");
-      document.getElementById("examHeading").textContent = state.exam.title;
+      if (examStamp === stamp) return;
+      examStamp = stamp;
+      card.classList.remove("hidden");
+      document.getElementById("stExamTitle").textContent = state.exam.title;
       const digits = state.exam.digits?.length ? state.exam.digits : [1,2,3,4,5,6,7,8,9];
-
-      liveQuestions = Array.from({ length: state.exam.count || 10 }, (_, i) => {
+      examQs = Array.from({ length: state.exam.count || 10 }, (_, i) => {
         const a = digits[Math.floor(Math.random() * digits.length)];
         const b = Math.floor(Math.random() * 9) + 1;
         return { i, a, b, ans: a * b };
       });
-
-      document.getElementById("examQuestions").innerHTML = liveQuestions.map(q => `
-        <div class="flex items-center justify-between bg-obsidian-950 rounded-xl px-3 py-2 border border-zinc-800">
-          <span class="font-extrabold text-gold-300">${q.i + 1}) ${q.a} × ${q.b} =</span>
-          <input id="qa_${q.i}" type="number" class="w-20 rounded-lg bg-obsidian-800 border border-zinc-700 px-2 py-1 text-center font-bold text-white" />
-        </div>
-      `).join("");
-
-      examSeconds = state.exam.duration || 90;
-      clearInterval(examTimerInt);
-      examTimerInt = setInterval(() => {
-        examSeconds--;
-        const m = String(Math.floor(Math.max(0, examSeconds) / 60)).padStart(2, "0");
-        const sec = String(Math.max(0, examSeconds) % 60).padStart(2, "0");
-        document.getElementById("examTimer").textContent = `${m}:${sec}`;
-        if (examSeconds <= 0) submitExam();
+      document.getElementById("stExamList").innerHTML = examQs.map(q =>
+        `<div class="flex items-center justify-between bg-void rounded-xl px-3 py-2 border border-zinc-800">
+          <span class="font-black text-gold-300 text-sm">${q.i+1}) ${q.a} × ${q.b} =</span>
+          <input id="eq_${q.i}" type="number" class="w-20 rounded-lg bg-panel border border-zinc-700 px-2 py-1 text-center font-bold text-white" />
+        </div>`
+      ).join("");
+      examSec = state.exam.duration || 90;
+      clearInterval(examInt);
+      examInt = setInterval(() => {
+        examSec--;
+        document.getElementById("stExamTimer").textContent = `${String(Math.floor(Math.max(0,examSec)/60)).padStart(2,"0")}:${String(Math.max(0,examSec)%60).padStart(2,"0")}`;
+        if (examSec <= 0) submitExam();
       }, 1000);
     }
 
     window.submitExam = async function() {
-      clearInterval(examTimerInt);
+      clearInterval(examInt);
       const s = getSession();
       const st = state.students[s?.studentId];
-      if (!st || !liveQuestions.length) return;
+      if (!st || !examQs.length) return;
       let ok = 0;
-      liveQuestions.forEach(q => {
-        if (parseInt(document.getElementById("qa_" + q.i)?.value, 10) === q.ans) ok++;
-      });
-      st.lastScore = `${ok} از ${liveQuestions.length}`;
-      liveQuestions = [];
-      lastExamStamp = "";
-      document.getElementById("liveExamBox").classList.add("hidden");
-      await syncCloud();
-      alert(`نتیجه آزمون ثبت شد: ${st.lastScore}`);
+      examQs.forEach(q => { if (parseInt(document.getElementById("eq_"+q.i)?.value, 10) === q.ans) ok++; });
+      st.score = `${ok} از ${examQs.length}`;
+      examQs = []; examStamp = "";
+      document.getElementById("stExamCard").classList.add("hidden");
+      await syncAll();
+      alert(`نمره شما: ${st.score}`);
     };
 
-    window.nextPractice = function() {
-      const sel = parseInt(document.getElementById("practiceDigitSelect").value, 10);
-      const a = sel > 0 ? sel : Math.floor(Math.random() * 9) + 1;
+    window.nextQ = function() {
+      const d = parseInt(document.getElementById("stDigit").value, 10);
+      const a = d > 0 ? d : Math.floor(Math.random() * 9) + 1;
       const b = Math.floor(Math.random() * 9) + 1;
-      currentPractice = { a, b };
-      document.getElementById("practiceQ").textContent = `${a} × ${b} = ?`;
-      document.getElementById("practiceAns").value = "";
+      qPair = { a, b };
+      document.getElementById("stQText").textContent = `${a} × ${b} = ?`;
+      document.getElementById("stQAns").value = "";
     };
 
-    window.checkPractice = function() {
-      const v = parseInt(document.getElementById("practiceAns").value, 10);
-      const msg = document.getElementById("practiceMsg");
-      if (v === currentPractice.a * currentPractice.b) {
-        msg.className = "text-xs font-bold text-emerald-400";
-        msg.textContent = "آفرین! درست بود.";
-      } else {
-        msg.className = "text-xs font-bold text-rose-400";
-        msg.textContent = `جواب درست: ${currentPractice.a * currentPractice.b}`;
-      }
-      window.nextPractice();
+    window.checkQ = function() {
+      const v = parseInt(document.getElementById("stQAns").value, 10);
+      const msg = document.getElementById("stQMsg");
+      if (v === qPair.a * qPair.b) { msg.className = "text-xs font-bold text-emerald-400"; msg.textContent = "آفرین! درست بود."; }
+      else { msg.className = "text-xs font-bold text-rose-400"; msg.textContent = `درستش ${qPair.a * qPair.b} بود.`; }
+      nextQ();
     };
 
-    window.giveReward = async function(id, kind) {
+    window.reward = async function(id, kind) {
       const st = state.students[id];
       if (!st) return;
-      if (kind === "effort") st.effortCards = (st.effortCards || 0) + 1;
+      if (kind === "effort") st.effort = (st.effort || 0) + 1;
       if (kind === "star") st.stars = (st.stars || 0) + 1;
       if (kind === "badge") st.badges = (st.badges || 0) + 1;
-      await syncCloud();
+      await syncAll();
     };
 
     window.sendMsg = async function(role) {
       const s = getSession();
-      const inp = document.getElementById(role === "teacher" ? "tcChatInput" : "stChatInput");
+      const inp = document.getElementById(role === "teacher" ? "tcChatInp" : "stChatInp");
       const text = inp.value.trim();
       if (!text) return;
       const sender = role === "teacher" ? "معلم" : (state.students[s?.studentId]?.name || "دانش‌آموز");
       state.messages.push({ sender, role, text });
       inp.value = "";
-      await syncCloud();
+      await syncAll();
     };
 
     window.copyReport = function() {
       const lines = Object.values(state.students).map((st, i) =>
-        `${i+1}. ${st.name} (کد ${st.code}) | نمره: ${st.lastScore} | کارت تلاش: ${st.effortCards||0} | ستاره: ${st.stars||0} | نشان: ${st.badges||0}`
+        `${i+1}. ${st.name} (${st.code}) | نمره: ${st.score} | تلاش: ${st.effort||0} | ستاره: ${st.stars||0} | نشان: ${st.badges||0}`
       );
-      const txt = lines.length ? lines.join("\n") : "دانش‌آموزی ثبت نشده است.";
+      const txt = lines.length ? lines.join("\n") : "دانش‌آموزی نیست.";
       navigator.clipboard?.writeText(txt).catch(() => {});
       alert(txt);
     };
 
     function render() {
       const s = getSession();
-      const logged = Boolean(s?.role);
-      document.getElementById("btnLogout").classList.toggle("hidden", !logged);
-      document.getElementById("authSection").classList.toggle("hidden", logged);
-      document.getElementById("studentSection").classList.toggle("hidden", s?.role !== "student");
-      document.getElementById("teacherSection").classList.toggle("hidden", s?.role !== "teacher");
+      const isStudent = s?.role === "student" && state.students[s.studentId];
+      const isTeacher = s?.role === "teacher";
 
-      // رندر کارت‌های ورود سریع با عکس
+      document.getElementById("logoutBtn").classList.toggle("hidden", !isStudent && !isTeacher);
+      document.getElementById("authView").classList.toggle("hidden", isStudent || isTeacher);
+      document.getElementById("studentView").classList.toggle("hidden", !isStudent);
+      document.getElementById("teacherView").classList.toggle("hidden", !isTeacher);
+      document.getElementById("bottomNavStudent").classList.toggle("hidden", !isStudent);
+      document.getElementById("bottomNavTeacher").classList.toggle("hidden", !isTeacher);
+
       const list = Object.values(state.students || {});
-      document.getElementById("quickLoginGrid").innerHTML = list.length
-        ? list.map(st => `
-          <button onclick="quickLoginStudent('${st.id}')" class="bg-obsidian-950 hover:bg-obsidian-800 border border-zinc-800 hover:border-gold-400 rounded-2xl p-2.5 text-center space-y-1.5 transition">
-            <img src="${st.photo || 'icon-512.png'}" class="w-14 h-14 mx-auto rounded-xl object-cover border border-gold-400/50" />
-            <div class="text-xs font-extrabold text-white truncate">${st.name}</div>
-            <div class="text-[10px] text-zinc-400">کد: ${st.code}</div>
-          </button>
-        `).join("")
-        : `<p class="col-span-full text-xs text-zinc-400 text-center py-4">هنوز دانش‌آموزی ثبت‌نام نکرده است.</p>`;
+      document.getElementById("avatarLoginGrid").innerHTML = list.length
+        ? list.map(st => `<button onclick="quickLogin('${st.id}')" class="bg-void border border-zinc-800 hover:border-gold-400 rounded-2xl p-2 text-center space-y-1">
+            <img src="${st.photo || 'icon-512.png'}" class="w-12 h-12 mx-auto rounded-xl object-cover border border-gold-400/40" />
+            <div class="text-[11px] font-bold text-white truncate">${st.name}</div>
+          </button>`).join("")
+        : `<p class="col-span-3 text-xs text-zinc-400 text-center py-4">هنوز کسی ثبت‌نام نکرده است.</p>`;
 
-      if (s?.role === "student" && state.students[s.studentId]) {
+      if (isStudent) {
         const st = state.students[s.studentId];
-        document.getElementById("stProfileImg").src = st.photo || "icon-512.png";
-        document.getElementById("stNameTitle").textContent = st.name;
-        document.getElementById("stSubInfo").textContent = `کد: ${st.code} | آخرین آزمون: ${st.lastScore || "-"}`;
-        document.getElementById("stEfforts").textContent = st.effortCards || 0;
-        document.getElementById("stStars").textContent = st.stars || 0;
-        document.getElementById("stBadges").textContent = st.badges || 0;
-        syncLiveExamUI();
+        document.getElementById("stImg").src = st.photo || "icon-512.png";
+        document.getElementById("stTitle").textContent = st.name;
+        document.getElementById("stMeta").textContent = `کد: ${st.code} | نمره: ${st.score || "-"}`;
+        document.getElementById("stEffort").textContent = st.effort || 0;
+        document.getElementById("stStar").textContent = st.stars || 0;
+        document.getElementById("stBadge").textContent = st.badges || 0;
+        syncExam();
       }
 
-      if (s?.role === "teacher") {
-        renderFocusDigits();
-        document.getElementById("teacherQuickStats").textContent = `کل: ${list.length} | آنلاین: ${list.filter(x => x.online).length}`;
-        document.getElementById("teacherStudentList").innerHTML = list.length
-          ? list.map(st => `
-            <div class="bg-obsidian-950 border border-zinc-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+      if (isTeacher) {
+        renderDigits();
+        document.getElementById("tcStats").textContent = `${list.length} دانش‌آموز • ${list.filter(x => x.online).length} آنلاین`;
+        document.getElementById("tcRoster").innerHTML = list.length
+          ? list.map(st => `<div class="bg-void border border-zinc-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <img src="${st.photo || 'icon-512.png'}" class="w-11 h-11 rounded-xl object-cover border border-gold-400/40" />
                 <div>
-                  <div class="text-xs font-extrabold text-white">${st.name} <span class="text-zinc-500 font-normal">(${st.code})</span></div>
-                  <div class="text-[11px] text-gold-300">نمره: ${st.lastScore || "-"} | تلاش: ${st.effortCards||0} | ستاره: ${st.stars||0} | نشان: ${st.badges||0}</div>
+                  <div class="text-xs font-black text-white">${st.name} <span class="text-zinc-500 font-normal">(${st.code})</span></div>
+                  <div class="text-[11px] text-gold-300">نمره: ${st.score||"-"} | تلاش: ${st.effort||0} | ستاره: ${st.stars||0} | نشان: ${st.badges||0}</div>
                 </div>
               </div>
-              <div class="flex gap-1.5">
-                <button onclick="giveReward('${st.id}','effort')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-black">+ تلاش</button>
-                <button onclick="giveReward('${st.id}','star')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-gold-400 text-black">+ ستاره</button>
-                <button onclick="giveReward('${st.id}','badge')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-400 text-black">+ نشان</button>
+              <div class="flex gap-1">
+                <button onclick="reward('${st.id}','effort')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-black">+تلاش</button>
+                <button onclick="reward('${st.id}','star')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-gold-400 text-black">+ستاره</button>
+                <button onclick="reward('${st.id}','badge')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-400 text-black">+نشان</button>
               </div>
-            </div>
-          `).join("")
-          : `<p class="text-xs text-zinc-400 text-center py-3">هنوز دانش‌آموزی ثبت‌نام نکرده است.</p>`;
+            </div>`).join("")
+          : `<p class="text-xs text-zinc-400 text-center py-3">هنوز دانش‌آموزی نیست.</p>`;
       }
 
-      const chatHtml = (state.messages || []).map(m =>
-        `<div class="bg-obsidian-800 rounded-xl px-3 py-1.5"><b class="text-gold-400">${m.sender}:</b> ${m.text}</div>`
-      ).join("") || `<p class="text-zinc-500 text-center py-3">هنوز پیامی نیست.</p>`;
-      document.getElementById("stChatFeed").innerHTML = chatHtml;
-      document.getElementById("tcChatFeed").innerHTML = chatHtml;
+      const chats = (state.messages || []).map(m =>
+        `<div class="bg-panel rounded-xl px-3 py-1.5"><b class="text-gold-400">${m.sender}:</b> ${m.text}</div>`
+      ).join("") || `<p class="text-zinc-500 text-center py-4">پیامی نیست.</p>`;
+      document.getElementById("stChatBox").innerHTML = chats;
+      document.getElementById("tcChatBox").innerHTML = chats;
     }
 
-    initFirebase();
-    window.nextPractice();
+    if (localStorage.getItem("bamani_teacher_fast") === "1") {
+      document.getElementById("teacherFast").checked = true;
+    }
+    document.getElementById("teacherFast").addEventListener("change", (e) => {
+      localStorage.setItem("bamani_teacher_fast", e.target.checked ? "1" : "0");
+    });
+
+    connectCloud();
+    nextQ();
     render();
   </script>
 </body>
