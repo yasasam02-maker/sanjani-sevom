@@ -1,650 +1,2024 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>باشگاه ضرب بمانی — پایه سوم</title>
-  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            void: '#050507',
-            surface: '#101016',
-            panel: '#171720',
-            gold: { 300: '#fde047', 400: '#facc15', 500: '#eab308' }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: 'Vazirmatn', Tahoma, sans-serif;
-      background: #050507;
-      color: #f4f4f6;
-      background-image: radial-gradient(circle at 50% 0%, rgba(250,204,21,0.12), transparent 45%);
-    }
-    .box { background: rgba(20, 20, 29, 0.92); border: 1px solid rgba(250,204,21,0.22); }
-    .modal-bg { background: rgba(0,0,0,0.78); backdrop-filter: blur(8px); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ضرب آنلاین - کل پروژه اندروید</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: #121212;
+    color: #eee;
+    line-height: 1.7;
+    padding: 20px;
+  }
+  h1 {
+    color: #FFD600;
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 2rem;
+  }
+  .subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 30px;
+  }
+  .note {
+    background: #1e1e1e;
+    border: 1px solid #FFD600;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+  }
+  .note strong { color: #FFD600; }
+  .file {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .file-header {
+    background: #FFD600;
+    color: #121212;
+    padding: 12px 18px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .file-header:hover { background: #FFC107; }
+  .file-path {
+    font-family: monospace;
+    font-size: 0.85rem;
+    opacity: 0.85;
+  }
+  .file-content {
+    display: none;
+    padding: 0;
+  }
+  .file-content.open {
+    display: block;
+  }
+  pre {
+    margin: 0;
+    padding: 18px;
+    overflow-x: auto;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    background: #0d0d0d;
+    color: #e0e0e0;
+    direction: ltr;
+    text-align: left;
+    white-space: pre;
+  }
+  .copy-btn {
+    background: #121212;
+    color: #FFD600;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .copy-btn:hover { background: #222; }
+  .toc {
+    background: #1e1e1e;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+  .toc h2 {
+    color: #FFD600;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+  }
+  .toc ul {
+    list-style: none;
+    columns: 2;
+    column-gap: 20px;
+  }
+  .toc li {
+    margin-bottom: 6px;
+  }
+  .toc a {
+    color: #FFD600;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .toc a:hover { text-decoration: underline; }
+  @media (max-width: 600px) {
+    .toc ul { columns: 1; }
+  }
+</style>
 </head>
-<body class="min-h-screen flex flex-col pb-20 sm:pb-8">
+<body>
 
-  <!-- نوار بالا -->
-  <header class="sticky top-0 z-30 bg-void/90 backdrop-blur-md border-b border-gold-400/20 px-4 py-3">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <img src="icon-512.png" onerror="this.style.display='none'" class="w-10 h-10 rounded-2xl border border-gold-400/50 object-cover shrink-0" />
-        <div class="truncate">
-          <div class="text-sm sm:text-base font-black text-gold-400 truncate">باشگاه ضرب بمانی</div>
-          <div class="text-[10px] text-zinc-400 truncate">دبستان سنجانی بمانی • پایه سوم</div>
-        </div>
-      </div>
+<h1>ضرب آنلاین</h1>
+<p class="subtitle">کل پروژه اندروید (Kotlin + Firebase) در یک فایل</p>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openCloudModal()" id="cloudBtn" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/40">
-          ⚙ اتصال آنلاین
-        </button>
-        <button id="logoutBtn" onclick="logoutApp()" class="hidden px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-red-950/90 text-red-200 border border-red-500/40">
-          خروج
-        </button>
-      </div>
-    </div>
-  </header>
+<div class="note">
+  <strong>راهنمای سریع:</strong><br>
+  ۱. پروژه جدید در Android Studio بساز (Empty Views Activity)<br>
+  ۲. فایل‌های زیر را طبق مسیر مشخص‌شده جایگزین/ایجاد کن<br>
+  ۳. Firebase را اضافه کن (Authentication + Firestore + Realtime Database)<br>
+  ۴. فایل google-services.json را در پوشه app بگذار<br>
+  ۵. تم زرد و مشکی آماده است.
+</div>
 
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-4 space-y-4">
+<div class="toc">
+  <h2>فهرست فایل‌ها</h2>
+  <ul>
+    <li><a href="#f1">build.gradle.kts (Project)</a></li>
+    <li><a href="#f2">app/build.gradle.kts</a></li>
+    <li><a href="#f3">AndroidManifest.xml</a></li>
+    <li><a href="#f4">colors.xml</a></li>
+    <li><a href="#f5">themes.xml</a></li>
+    <li><a href="#f6">bg_edittext.xml</a></li>
+    <li><a href="#f7">bg_item.xml</a></li>
+    <li><a href="#f8">MultiplicationApp.kt</a></li>
+    <li><a href="#f9">User.kt</a></li>
+    <li><a href="#f10">Exam.kt</a></li>
+    <li><a href="#f11">Message.kt</a></li>
+    <li><a href="#f12">FirebaseHelper.kt</a></li>
+    <li><a href="#f13">LoginActivity.kt</a></li>
+    <li><a href="#f14">activity_login.xml</a></li>
+    <li><a href="#f15">RegisterActivity.kt</a></li>
+    <li><a href="#f16">activity_register.xml</a></li>
+    <li><a href="#f17">TeacherMainActivity.kt</a></li>
+    <li><a href="#f18">StudentAdapter.kt</a></li>
+    <li><a href="#f19">activity_teacher_main.xml</a></li>
+    <li><a href="#f20">item_student.xml</a></li>
+    <li><a href="#f21">StudentMainActivity.kt</a></li>
+    <li><a href="#f22">ExamAdapter.kt</a></li>
+    <li><a href="#f23">activity_student_main.xml</a></li>
+    <li><a href="#f24">item_exam.xml</a></li>
+    <li><a href="#f25">LiveExamActivity.kt</a></li>
+    <li><a href="#f26">activity_live_exam.xml</a></li>
+    <li><a href="#f27">ChatActivity.kt</a></li>
+    <li><a href="#f28">activity_chat.xml</a></li>
+    <li><a href="#f29">ProfileActivity.kt</a></li>
+    <li><a href="#f30">activity_profile.xml</a></li>
+  </ul>
+</div>
 
-    <!-- صفحه ورود / ثبت‌نام -->
-    <section id="authView" class="max-w-xl mx-auto box rounded-3xl p-5 space-y-4">
-      <div class="text-center space-y-1">
-        <h1 class="text-xl font-black text-gold-400">ورود سریع به کلاس</h1>
-        <p class="text-xs text-zinc-400">روی عکس خودت بزن یا حساب جدید بساز</p>
-      </div>
-
-      <div class="grid grid-cols-3 gap-1.5 bg-void p-1 rounded-2xl border border-zinc-800">
-        <button id="tLogin" onclick="setAuthMode('login')" class="py-2 rounded-xl text-xs font-black bg-gold-400 text-black">ورود سریع</button>
-        <button id="tReg" onclick="setAuthMode('reg')" class="py-2 rounded-xl text-xs font-bold text-zinc-300">ثبت‌نام</button>
-        <button id="tTeacher" onclick="setAuthMode('teacher')" class="py-2 rounded-xl text-xs font-bold text-zinc-300">معلم</button>
-      </div>
-
-      <!-- ورود سریع با عکس -->
-      <div id="mLogin" class="space-y-3">
-        <div id="avatarLoginGrid" class="grid grid-cols-3 gap-2.5"></div>
-        <div class="flex gap-2 pt-1">
-          <input id="quickCode" type="text" placeholder="یا کد / نام دانش‌آموز" class="flex-1 rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
-          <button onclick="loginByCode()" class="px-4 py-2 rounded-xl text-xs font-black bg-gold-400 text-black">ورود</button>
-        </div>
-      </div>
-
-      <!-- ثبت‌نام با عکس اجباری -->
-      <div id="mReg" class="hidden space-y-3">
-        <input id="regName" type="text" placeholder="نام و نام خانوادگی دانش‌آموز" class="w-full rounded-xl bg-void border border-zinc-700 px-3.5 py-2.5 text-sm text-white" />
-        <input id="regCode" type="text" placeholder="کد دانش‌آموزی (اختیاری)" class="w-full rounded-xl bg-void border border-zinc-700 px-3.5 py-2.5 text-sm text-white" />
-        <div class="bg-void border border-dashed border-gold-400/50 rounded-2xl p-3 flex items-center gap-3">
-          <img id="regPreview" class="hidden w-14 h-14 rounded-2xl object-cover border-2 border-gold-400" />
-          <div class="flex-1">
-            <div class="text-xs font-bold text-gold-300 mb-1">عکس پروفایل (اجباری)</div>
-            <input type="file" accept="image/*" onchange="pickRegPhoto(event)" class="text-[11px] text-zinc-300 w-full" />
-          </div>
-        </div>
-        <button onclick="registerStudent()" class="w-full py-3 rounded-2xl text-sm font-black bg-gold-400 text-black">ثبت‌نام و ورود</button>
-      </div>
-
-      <!-- ورود امن معلم -->
-      <div id="mTeacher" class="hidden space-y-3">
-        <input id="teacherPass" type="password" placeholder="رمز معلم (پیش‌فرض: 1234)" class="w-full rounded-xl bg-void border border-zinc-700 px-3.5 py-2.5 text-sm text-white" />
-        <label class="flex items-center gap-2 text-xs text-zinc-300">
-          <input id="teacherFast" type="checkbox" class="accent-gold-400" />
-          ورود سریع معلم روی همین گوشی
-        </label>
-        <button onclick="loginTeacher()" class="w-full py-3 rounded-2xl text-sm font-black bg-gold-400 text-black">ورود به پنل معلم</button>
-      </div>
-    </section>
-
-    <!-- پنل دانش‌آموز -->
-    <section id="studentView" class="hidden space-y-4">
-      <div class="box rounded-3xl p-4 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <img id="stImg" class="w-14 h-14 rounded-2xl object-cover border-2 border-gold-400 shrink-0" />
-          <div class="min-w-0">
-            <div id="stTitle" class="text-base font-black text-white truncate">سلام!</div>
-            <div id="stMeta" class="text-[11px] text-zinc-400 truncate">کد: -</div>
-          </div>
-        </div>
-        <div class="flex gap-1.5 shrink-0 text-center">
-          <div class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30">
-            <div class="text-[10px] text-amber-200">تلاش</div>
-            <div id="stEffort" class="text-sm font-black text-amber-300">0</div>
-          </div>
-          <div class="px-2.5 py-1.5 rounded-xl bg-gold-500/15 border border-gold-400/30">
-            <div class="text-[10px] text-gold-200">ستاره</div>
-            <div id="stStar" class="text-sm font-black text-gold-300">0</div>
-          </div>
-          <div class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30">
-            <div class="text-[10px] text-emerald-200">نشان</div>
-            <div id="stBadge" class="text-sm font-black text-emerald-300">0</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- آزمون زنده -->
-      <div id="stExamCard" class="hidden box border-2 border-gold-400 rounded-3xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <div id="stExamTitle" class="text-sm font-black text-gold-300">آزمون زنده</div>
-          <span id="stExamTimer" class="px-3 py-1 rounded-xl bg-gold-400 text-black font-black text-xs">01:30</span>
-        </div>
-        <div id="stExamList" class="grid sm:grid-cols-2 gap-2"></div>
-        <button onclick="submitExam()" class="w-full py-3 rounded-2xl text-sm font-black bg-gold-400 text-black">ثبت پاسخ‌ها</button>
-      </div>
-
-      <!-- تب‌های دانش‌آموز -->
-      <div id="stTabPractice" class="box rounded-3xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-sm font-black text-gold-400">تمرین ضرب (۱ تا ۹)</span>
-          <select id="stDigit" onchange="nextQ()" class="rounded-xl bg-void border border-zinc-700 px-3 py-1.5 text-xs text-white">
-            <option value="0">همه ۱ تا ۹</option>
-            <option value="1">جدول ۱</option><option value="2">جدول ۲</option><option value="3">جدول ۳</option>
-            <option value="4">جدول ۴</option><option value="5">جدول ۵</option><option value="6">جدول ۶</option>
-            <option value="7">جدول ۷</option><option value="8">جدول ۸</option><option value="9">جدول ۹</option>
-          </select>
-        </div>
-        <div class="bg-void rounded-2xl p-5 text-center space-y-3">
-          <div id="stQText" class="text-4xl font-black text-gold-400" dir="ltr">6 × 7 = ?</div>
-          <div class="flex justify-center gap-2">
-            <input id="stQAns" type="number" onkeydown="if(event.key==='Enter') checkQ()" placeholder="جواب" class="w-28 rounded-xl bg-panel border border-zinc-700 px-3 py-2 text-center text-lg font-black text-white" />
-            <button onclick="checkQ()" class="px-5 py-2 rounded-xl text-xs font-black bg-gold-400 text-black">ثبت</button>
-          </div>
-          <div id="stQMsg" class="text-xs font-bold min-h-[18px]"></div>
-        </div>
-      </div>
-
-      <div id="stTabChat" class="hidden box rounded-3xl p-4 space-y-3">
-        <div class="text-sm font-black text-gold-400">گفت‌وگو با کلاس</div>
-        <div id="stChatBox" class="h-56 overflow-y-auto bg-void rounded-2xl p-3 space-y-2 text-xs"></div>
-        <div class="flex gap-2">
-          <input id="stChatInp" type="text" onkeydown="if(event.key==='Enter') sendMsg('student')" placeholder="پیام بنویس..." class="flex-1 rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
-          <button onclick="sendMsg('student')" class="px-4 py-2 rounded-xl text-xs font-black bg-gold-400 text-black">ارسال</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- پنل معلم -->
-    <section id="teacherView" class="hidden space-y-4">
-      <div class="box rounded-3xl p-4 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <div class="text-base font-black text-gold-400">میز کار معلم</div>
-          <div id="tcStats" class="text-xs text-zinc-400">۰ دانش‌آموز</div>
-        </div>
-        <button onclick="copyReport()" class="px-4 py-2 rounded-xl text-xs font-black bg-gold-400 text-black">کپی گزارش</button>
-      </div>
-
-      <div id="tcTabExam" class="box rounded-3xl p-4 space-y-3">
-        <div class="text-sm font-black text-gold-400">آزمون زنده با تاکید بر ۱ تا ۹</div>
-        <div class="grid grid-cols-3 gap-2">
-          <input id="tcTitle" type="text" value="آزمون ضرب" class="rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
-          <input id="tcCount" type="number" value="10" class="rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
-          <input id="tcSec" type="number" value="90" class="rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
-        </div>
-        <div id="tcDigits" class="flex flex-wrap gap-1.5"></div>
-        <div class="flex gap-2">
-          <button onclick="startExam()" class="flex-1 py-2.5 rounded-xl text-xs font-black bg-gold-400 text-black">شروع آزمون</button>
-          <button onclick="stopExam()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-panel text-zinc-200 border border-zinc-700">توقف</button>
-        </div>
-      </div>
-
-      <div id="tcTabRoster" class="box rounded-3xl p-4 space-y-2.5">
-        <div class="text-sm font-black text-gold-400">دانش‌آموزان و پاداش‌دهی</div>
-        <div id="tcRoster" class="space-y-2"></div>
-      </div>
-
-      <div id="tcTabChat" class="hidden box rounded-3xl p-4 space-y-3">
-        <div class="text-sm font-black text-gold-400">پیام‌رسان کلاس</div>
-        <div id="tcChatBox" class="h-56 overflow-y-auto bg-void rounded-2xl p-3 space-y-2 text-xs"></div>
-        <div class="flex gap-2">
-          <input id="tcChatInp" type="text" onkeydown="if(event.key==='Enter') sendMsg('teacher')" placeholder="پیام برای کلاس..." class="flex-1 rounded-xl bg-void border border-zinc-700 px-3 py-2 text-xs text-white" />
-          <button onclick="sendMsg('teacher')" class="px-4 py-2 rounded-xl text-xs font-black bg-gold-400 text-black">ارسال</button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- نوار ناوبری پایین گوشی -->
-  <nav id="bottomNavStudent" class="hidden fixed bottom-0 inset-x-0 z-30 bg-void/95 border-t border-gold-400/20 px-4 py-2">
-    <div class="max-w-md mx-auto grid grid-cols-2 gap-2">
-      <button onclick="switchStudentTab('practice')" id="navStPractice" class="py-2 rounded-xl text-xs font-black bg-gold-400 text-black">تمرین و آزمون</button>
-      <button onclick="switchStudentTab('chat')" id="navStChat" class="py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300">پیام‌رسان</button>
-    </div>
-  </nav>
-
-  <nav id="bottomNavTeacher" class="hidden fixed bottom-0 inset-x-0 z-30 bg-void/95 border-t border-gold-400/20 px-4 py-2">
-    <div class="max-w-md mx-auto grid grid-cols-3 gap-1.5">
-      <button onclick="switchTeacherTab('exam')" id="navTcExam" class="py-2 rounded-xl text-xs font-black bg-gold-400 text-black">آزمون</button>
-      <button onclick="switchTeacherTab('roster')" id="navTcRoster" class="py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300">دانش‌آموزان</button>
-      <button onclick="switchTeacherTab('chat')" id="navTcChat" class="py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300">پیام</button>
-    </div>
-  </nav>
-
-  <!-- پنجره تنظیم اتصال آنلاین Firebase (ذخیره در گوشی بدون نیاز به ویرایش کد) -->
-  <div id="cloudModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4">
-    <div class="box rounded-3xl max-w-md w-full p-5 space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-black text-gold-400">اتصال آنلاین Firebase</h3>
-        <button onclick="closeCloudModal()" class="text-xs text-zinc-400">✕</button>
-      </div>
-      <p class="text-[11px] text-zinc-400">JSON تنظیمات پروژه را بچسبانید یا فیلدها را پر کنید تا در همه گوشی‌ها همگام شود.</p>
-      <textarea id="cfgJsonInput" rows="5" placeholder='{"apiKey":"...","projectId":"..."}' class="w-full rounded-xl bg-void border border-zinc-700 p-3 text-xs text-white" dir="ltr"></textarea>
-      <div class="flex gap-2">
-        <button onclick="saveCloudConfig()" class="flex-1 py-2.5 rounded-xl text-xs font-black bg-gold-400 text-black">ذخیره و اتصال</button>
-        <button onclick="clearCloudConfig()" class="px-3 py-2.5 rounded-xl text-xs font-bold bg-panel text-zinc-300 border border-zinc-700">پاک کردن</button>
-      </div>
-    </div>
+<!-- ==================== FILE 1 ==================== -->
+<div class="file" id="f1">
+  <div class="file-header" onclick="toggle(this)">
+    <span>1. build.gradle.kts (Project level)</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
   </div>
+  <div class="file-content">
+<pre>// File: build.gradle.kts (Project)
+plugins {
+    id("com.android.application") version "8.7.2" apply false
+    id("org.jetbrains.kotlin.android") version "2.0.21" apply false
+    id("com.google.gms.google-services") version "4.4.2" apply false
+}</pre>
+  </div>
+</div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+<!-- ==================== FILE 2 ==================== -->
+<div class="file" id="f2">
+  <div class="file-header" onclick="toggle(this)">
+    <span>2. app/build.gradle.kts</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("com.google.gms.google-services")
+}
 
-    const TEACHER_PASS = "1234";
-    const CFG_KEY = "bamani_firebase_cfg_v1";
-    const STATE_KEY = "bamani_club_state_v4";
-    const SESSION_KEY = "bamani_club_session_v4";
-    const ROOM = ["classrooms", "sanjani_grade3_room"];
+android {
+    namespace = "com.multiplication.online"
+    compileSdk = 35
 
-    let db = null;
-    let online = false;
-    let regPhoto = "";
-    let focusDigits = [1,2,3,4,5,6,7,8,9];
-    let qPair = { a: 6, b: 7 };
-    let examQs = [];
-    let examInt = null;
-    let examSec = 0;
-    let examStamp = "";
-
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const r = localStorage.getItem(STATE_KEY);
-        if (!r) return { students: {}, messages: [], exam: { active: false, digits: [1,2,3,4,5,6,7,8,9], publishedAt: 0 } };
-        return JSON.parse(r);
-      } catch {
-        return { students: {}, messages: [], exam: { active: false, digits: [1,2,3,4,5,6,7,8,9], publishedAt: 0 } };
-      }
+    defaultConfig {
+        applicationId = "com.multiplication.online"
+        minSdk = 24
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
     }
 
-    function saveState() {
-      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+    buildFeatures {
+        viewBinding = true
+    }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.constraintlayout:constraintlayout:2.2.0")
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.7")
+
+    // Firebase
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+    implementation("com.google.firebase:firebase-auth-ktx")
+    implementation("com.google.firebase:firebase-firestore-ktx")
+    implementation("com.google.firebase:firebase-database-ktx")
+    implementation("com.google.firebase:firebase-storage-ktx")
+
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 3 ==================== -->
+<div class="file" id="f3">
+  <div class="file-header" onclick="toggle(this)">
+    <span>3. AndroidManifest.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+
+    &lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+    &lt;uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /&gt;
+
+    &lt;application
+        android:name=".MultiplicationApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="ضرب آنلاین"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MultiplicationOnline"
+        android:usesCleartextTraffic="true"&gt;
+
+        &lt;activity
+            android:name=".ui.auth.LoginActivity"
+            android:exported="true"
+            android:theme="@style/Theme.MultiplicationOnline"&gt;
+            &lt;intent-filter&gt;
+                &lt;action android:name="android.intent.action.MAIN" /&gt;
+                &lt;category android:name="android.intent.category.LAUNCHER" /&gt;
+            &lt;/intent-filter&gt;
+        &lt;/activity&gt;
+
+        &lt;activity android:name=".ui.auth.RegisterActivity" /&gt;
+        &lt;activity android:name=".ui.teacher.TeacherMainActivity" /&gt;
+        &lt;activity android:name=".ui.student.StudentMainActivity" /&gt;
+        &lt;activity android:name=".ui.exam.LiveExamActivity" /&gt;
+        &lt;activity android:name=".ui.chat.ChatActivity" /&gt;
+        &lt;activity android:name=".ui.profile.ProfileActivity" /&gt;
+    &lt;/application&gt;
+&lt;/manifest&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 4 ==================== -->
+<div class="file" id="f4">
+  <div class="file-header" onclick="toggle(this)">
+    <span>4. res/values/colors.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;resources&gt;
+    &lt;color name="yellow_primary"&gt;#FFD600&lt;/color&gt;
+    &lt;color name="yellow_dark"&gt;#FFAB00&lt;/color&gt;
+    &lt;color name="yellow_light"&gt;#FFE57F&lt;/color&gt;
+    &lt;color name="black"&gt;#121212&lt;/color&gt;
+    &lt;color name="black_soft"&gt;#1E1E1E&lt;/color&gt;
+    &lt;color name="gray_dark"&gt;#2C2C2C&lt;/color&gt;
+    &lt;color name="white"&gt;#FFFFFF&lt;/color&gt;
+    &lt;color name="green_online"&gt;#00E676&lt;/color&gt;
+    &lt;color name="red_offline"&gt;#FF5252&lt;/color&gt;
+    &lt;color name="text_primary"&gt;#FFFFFF&lt;/color&gt;
+    &lt;color name="text_secondary"&gt;#B0B0B0&lt;/color&gt;
+&lt;/resources&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 5 ==================== -->
+<div class="file" id="f5">
+  <div class="file-header" onclick="toggle(this)">
+    <span>5. res/values/themes.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;resources&gt;
+    &lt;style name="Theme.MultiplicationOnline" parent="Theme.Material3.Dark.NoActionBar"&gt;
+        &lt;item name="colorPrimary"&gt;@color/yellow_primary&lt;/item&gt;
+        &lt;item name="colorPrimaryVariant"&gt;@color/yellow_dark&lt;/item&gt;
+        &lt;item name="colorOnPrimary"&gt;@color/black&lt;/item&gt;
+        &lt;item name="colorSecondary"&gt;@color/yellow_light&lt;/item&gt;
+        &lt;item name="android:statusBarColor"&gt;@color/black&lt;/item&gt;
+        &lt;item name="android:navigationBarColor"&gt;@color/black&lt;/item&gt;
+        &lt;item name="android:windowBackground"&gt;@color/black&lt;/item&gt;
+        &lt;item name="colorSurface"&gt;@color/black_soft&lt;/item&gt;
+        &lt;item name="colorOnSurface"&gt;@color/white&lt;/item&gt;
+    &lt;/style&gt;
+&lt;/resources&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 6 ==================== -->
+<div class="file" id="f6">
+  <div class="file-header" onclick="toggle(this)">
+    <span>6. res/drawable/bg_edittext.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle"&gt;
+    &lt;solid android:color="#2C2C2C" /&gt;
+    &lt;corners android:radius="12dp" /&gt;
+    &lt;stroke android:width="1dp" android:color="#FFD600" /&gt;
+&lt;/shape&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 7 ==================== -->
+<div class="file" id="f7">
+  <div class="file-header" onclick="toggle(this)">
+    <span>7. res/drawable/bg_item.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle"&gt;
+    &lt;solid android:color="#1E1E1E" /&gt;
+    &lt;corners android:radius="12dp" /&gt;
+    &lt;stroke android:width="1dp" android:color="#333333" /&gt;
+&lt;/shape&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 8 ==================== -->
+<div class="file" id="f8">
+  <div class="file-header" onclick="toggle(this)">
+    <span>8. MultiplicationApp.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online
+
+import android.app.Application
+import com.google.firebase.FirebaseApp
+import com.google.firebase.database.FirebaseDatabase
+
+class MultiplicationApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        FirebaseApp.initializeApp(this)
+        FirebaseDatabase.getInstance().setPersistenceEnabled(true)
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 9 ==================== -->
+<div class="file" id="f9">
+  <div class="file-header" onclick="toggle(this)">
+    <span>9. models/User.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.models
+
+data class User(
+    val uid: String = "",
+    val name: String = "",
+    val family: String = "",
+    val role: String = "", // "teacher" or "student"
+    val photoUrl: String = "",
+    val isOnline: Boolean = false,
+    val lastSeen: Long = 0L,
+    val classCode: String = "",
+    val totalExams: Int = 0,
+    val correctAnswers: Int = 0,
+    val wrongAnswers: Int = 0
+)</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 10 ==================== -->
+<div class="file" id="f10">
+  <div class="file-header" onclick="toggle(this)">
+    <span>10. models/Exam.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.models
+
+data class Exam(
+    val examId: String = "",
+    val teacherId: String = "",
+    val teacherName: String = "",
+    val title: String = "",
+    val questions: List&lt;Question&gt; = emptyList(),
+    val timeLimitSeconds: Int = 30,
+    val createdAt: Long = 0L,
+    val isLive: Boolean = false,
+    val targetStudentIds: List&lt;String&gt; = emptyList(),
+    val status: String = "waiting" // waiting, active, finished
+)
+
+data class Question(
+    val a: Int = 0,
+    val b: Int = 0,
+    val correctAnswer: Int = 0
+)
+
+data class ExamResult(
+    val resultId: String = "",
+    val examId: String = "",
+    val studentId: String = "",
+    val studentName: String = "",
+    val score: Int = 0,
+    val total: Int = 0,
+    val timeTaken: Int = 0,
+    val answers: List&lt;Int&gt; = emptyList(),
+    val timestamp: Long = 0L
+)</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 11 ==================== -->
+<div class="file" id="f11">
+  <div class="file-header" onclick="toggle(this)">
+    <span>11. models/Message.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.models
+
+data class Message(
+    val messageId: String = "",
+    val senderId: String = "",
+    val senderName: String = "",
+    val receiverId: String = "",
+    val text: String = "",
+    val timestamp: Long = 0L,
+    val isRead: Boolean = false
+)</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 12 ==================== -->
+<div class="file" id="f12">
+  <div class="file-header" onclick="toggle(this)">
+    <span>12. utils/FirebaseHelper.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.utils
+
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.storage.FirebaseStorage
+
+object FirebaseHelper {
+    val auth = FirebaseAuth.getInstance()
+    val firestore = FirebaseFirestore.getInstance()
+    val database = FirebaseDatabase.getInstance().reference
+    val storage = FirebaseStorage.getInstance().reference
+
+    fun currentUserId(): String = auth.currentUser?.uid ?: ""
+
+    fun setOnlineStatus(online: Boolean) {
+        val uid = currentUserId()
+        if (uid.isEmpty()) return
+        database.child("status").child(uid).setValue(
+            mapOf(
+                "isOnline" to online,
+                "lastSeen" to System.currentTimeMillis()
+            )
+        )
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 13 ==================== -->
+<div class="file" id="f13">
+  <div class="file-header" onclick="toggle(this)">
+    <span>13. ui/auth/LoginActivity.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.ui.auth
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.multiplication.online.databinding.ActivityLoginBinding
+import com.multiplication.online.ui.student.StudentMainActivity
+import com.multiplication.online.ui.teacher.TeacherMainActivity
+import com.multiplication.online.utils.FirebaseHelper
+import com.google.firebase.firestore.FirebaseFirestore
+
+class LoginActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityLoginBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityLoginBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        if (FirebaseHelper.auth.currentUser != null) {
+            checkRoleAndGo()
+            return
+        }
+
+        binding.btnLogin.setOnClickListener {
+            val email = binding.etEmail.text.toString().trim()
+            val password = binding.etPassword.text.toString().trim()
+            if (email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "ایمیل و رمز را وارد کنید", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            FirebaseHelper.auth.signInWithEmailAndPassword(email, password)
+                .addOnSuccessListener { checkRoleAndGo() }
+                .addOnFailureListener {
+                    Toast.makeText(this, "خطا: ${it.message}", Toast.LENGTH_SHORT).show()
+                }
+        }
+
+        binding.tvRegister.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
     }
 
-    async function syncAll() {
-      saveState();
-      render();
-      if (online && db) {
-        try {
-          await setDoc(doc(db, ROOM[0], ROOM[1]), {
-            students: state.students,
-            messages: (state.messages || []).slice(-100),
-            exam: state.exam,
-            updatedAt: Date.now()
-          }, { merge: true });
-        } catch (e) { console.error(e); }
-      }
+    private fun checkRoleAndGo() {
+        val uid = FirebaseHelper.currentUserId()
+        FirebaseFirestore.getInstance().collection("users").document(uid).get()
+            .addOnSuccessListener { doc ->
+                val role = doc.getString("role") ?: "student"
+                FirebaseHelper.setOnlineStatus(true)
+                if (role == "teacher") {
+                    startActivity(Intent(this, TeacherMainActivity::class.java))
+                } else {
+                    startActivity(Intent(this, StudentMainActivity::class.java))
+                }
+                finish()
+            }
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 14 ==================== -->
+<div class="file" id="f14">
+  <div class="file-header" onclick="toggle(this)">
+    <span>14. res/layout/activity_login.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/black"
+    android:padding="24dp"
+    android:gravity="center"&gt;
+
+    &lt;TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ضرب آنلاین"
+        android:textSize="32sp"
+        android:textColor="@color/yellow_primary"
+        android:textStyle="bold"
+        android:layout_marginBottom="40dp"/&gt;
+
+    &lt;EditText
+        android:id="@+id/etEmail"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:hint="ایمیل"
+        android:inputType="textEmailAddress"
+        android:background="@drawable/bg_edittext"
+        android:padding="16dp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/text_secondary"
+        android:layout_marginBottom="16dp"/&gt;
+
+    &lt;EditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:hint="رمز عبور"
+        android:inputType="textPassword"
+        android:background="@drawable/bg_edittext"
+        android:padding="16dp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/text_secondary"
+        android:layout_marginBottom="24dp"/&gt;
+
+    &lt;Button
+        android:id="@+id/btnLogin"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="ورود"
+        android:textColor="@color/black"
+        android:backgroundTint="@color/yellow_primary"
+        android:textStyle="bold"/&gt;
+
+    &lt;TextView
+        android:id="@+id/tvRegister"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ثبت‌نام نکرده‌اید؟ ثبت‌نام کنید"
+        android:textColor="@color/yellow_primary"
+        android:layout_marginTop="24dp"/&gt;
+&lt;/LinearLayout&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 15 ==================== -->
+<div class="file" id="f15">
+  <div class="file-header" onclick="toggle(this)">
+    <span>15. ui/auth/RegisterActivity.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.ui.auth
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.multiplication.online.databinding.ActivityRegisterBinding
+import com.multiplication.online.models.User
+import com.multiplication.online.ui.student.StudentMainActivity
+import com.multiplication.online.ui.teacher.TeacherMainActivity
+import com.multiplication.online.utils.FirebaseHelper
+import com.google.firebase.firestore.FirebaseFirestore
+
+class RegisterActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityRegisterBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityRegisterBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        binding.btnRegister.setOnClickListener {
+            val name = binding.etName.text.toString().trim()
+            val family = binding.etFamily.text.toString().trim()
+            val email = binding.etEmail.text.toString().trim()
+            val password = binding.etPassword.text.toString().trim()
+            val isTeacher = binding.rbTeacher.isChecked
+            val classCode = binding.etClassCode.text.toString().trim()
+
+            if (name.isEmpty() || family.isEmpty() || email.isEmpty() || password.length &lt; 6) {
+                Toast.makeText(this, "اطلاعات کامل وارد کنید (رمز حداقل ۶ کاراکتر)", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            FirebaseHelper.auth.createUserWithEmailAndPassword(email, password)
+                .addOnSuccessListener { result ->
+                    val uid = result.user?.uid ?: return@addOnSuccessListener
+                    val user = User(
+                        uid = uid,
+                        name = name,
+                        family = family,
+                        role = if (isTeacher) "teacher" else "student",
+                        classCode = classCode,
+                        isOnline = true,
+                        lastSeen = System.currentTimeMillis()
+                    )
+                    FirebaseFirestore.getInstance().collection("users").document(uid)
+                        .set(user)
+                        .addOnSuccessListener {
+                            FirebaseHelper.setOnlineStatus(true)
+                            if (isTeacher) {
+                                startActivity(Intent(this, TeacherMainActivity::class.java))
+                            } else {
+                                startActivity(Intent(this, StudentMainActivity::class.java))
+                            }
+                            finish()
+                        }
+                }
+                .addOnFailureListener {
+                    Toast.makeText(this, "خطا: ${it.message}", Toast.LENGTH_SHORT).show()
+                }
+        }
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 16 ==================== -->
+<div class="file" id="f16">
+  <div class="file-header" onclick="toggle(this)">
+    <span>16. res/layout/activity_register.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"&gt;
+
+    &lt;LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"&gt;
+
+        &lt;TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ثبت‌نام"
+            android:textSize="28sp"
+            android:textColor="@color/yellow_primary"
+            android:textStyle="bold"
+            android:layout_marginBottom="24dp"/&gt;
+
+        &lt;EditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="نام"
+            android:background="@drawable/bg_edittext"
+            android:padding="16dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_secondary"
+            android:layout_marginBottom="12dp"/&gt;
+
+        &lt;EditText
+            android:id="@+id/etFamily"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="نام خانوادگی"
+            android:background="@drawable/bg_edittext"
+            android:padding="16dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_secondary"
+            android:layout_marginBottom="12dp"/&gt;
+
+        &lt;EditText
+            android:id="@+id/etEmail"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="ایمیل"
+            android:inputType="textEmailAddress"
+            android:background="@drawable/bg_edittext"
+            android:padding="16dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_secondary"
+            android:layout_marginBottom="12dp"/&gt;
+
+        &lt;EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="رمز عبور"
+            android:inputType="textPassword"
+            android:background="@drawable/bg_edittext"
+            android:padding="16dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_secondary"
+            android:layout_marginBottom="12dp"/&gt;
+
+        &lt;EditText
+            android:id="@+id/etClassCode"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="کد کلاس (اختیاری)"
+            android:background="@drawable/bg_edittext"
+            android:padding="16dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_secondary"
+            android:layout_marginBottom="16dp"/&gt;
+
+        &lt;RadioGroup
+            android:id="@+id/rgRole"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="24dp"&gt;
+
+            &lt;RadioButton
+                android:id="@+id/rbStudent"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="دانش‌آموز"
+                android:textColor="@color/white"
+                android:checked="true"/&gt;
+
+            &lt;RadioButton
+                android:id="@+id/rbTeacher"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="معلم"
+                android:textColor="@color/white"/&gt;
+        &lt;/RadioGroup&gt;
+
+        &lt;Button
+            android:id="@+id/btnRegister"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="ثبت‌نام"
+            android:textColor="@color/black"
+            android:backgroundTint="@color/yellow_primary"
+            android:textStyle="bold"/&gt;
+    &lt;/LinearLayout&gt;
+&lt;/ScrollView&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 17 ==================== -->
+<div class="file" id="f17">
+  <div class="file-header" onclick="toggle(this)">
+    <span>17. ui/teacher/TeacherMainActivity.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.ui.teacher
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.multiplication.online.databinding.ActivityTeacherMainBinding
+import com.multiplication.online.models.Exam
+import com.multiplication.online.models.Question
+import com.multiplication.online.models.User
+import com.multiplication.online.ui.chat.ChatActivity
+import com.multiplication.online.ui.exam.LiveExamActivity
+import com.multiplication.online.ui.profile.ProfileActivity
+import com.multiplication.online.utils.FirebaseHelper
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.ValueEventListener
+import com.google.firebase.firestore.FirebaseFirestore
+import java.util.UUID
+
+class TeacherMainActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityTeacherMainBinding
+    private val students = mutableListOf&lt;User&gt;()
+    private lateinit var adapter: StudentAdapter
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityTeacherMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        adapter = StudentAdapter(students) { student ->
+            showStudentOptions(student)
+        }
+        binding.rvStudents.layoutManager = LinearLayoutManager(this)
+        binding.rvStudents.adapter = adapter
+
+        loadStudents()
+        listenOnlineStatus()
+
+        binding.btnCreateExam.setOnClickListener { createLiveExam() }
+        binding.btnProfile.setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
+        }
+        binding.btnLogout.setOnClickListener {
+            FirebaseHelper.setOnlineStatus(false)
+            FirebaseHelper.auth.signOut()
+            finish()
+        }
     }
 
-    function getSavedConfig() {
-      try { return JSON.parse(localStorage.getItem(CFG_KEY) || "null"); } catch { return null; }
+    private fun loadStudents() {
+        FirebaseFirestore.getInstance().collection("users")
+            .whereEqualTo("role", "student")
+            .addSnapshotListener { snapshot, _ ->
+                students.clear()
+                snapshot?.documents?.forEach { doc ->
+                    val user = doc.toObject(User::class.java)
+                    if (user != null) students.add(user)
+                }
+                adapter.notifyDataSetChanged()
+                binding.tvStudentCount.text = "تعداد دانش‌آموزان: ${students.size}"
+            }
     }
 
-    function connectCloud() {
-      const btn = document.getElementById("cloudBtn");
-      const cfg = getSavedConfig();
-      if (!cfg?.apiKey || !cfg?.projectId) {
-        online = false;
-        btn.textContent = "⚙ محلی (اتصال)";
-        btn.className = "px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/40";
-        return;
-      }
-      try {
-        const app = initializeApp(cfg, "bamani_app_" + cfg.projectId);
-        db = getFirestore(app);
-        online = true;
-        btn.textContent = "● آنلاین";
-        btn.className = "px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-950 text-emerald-300 border border-emerald-500/40";
-        onSnapshot(doc(db, ROOM[0], ROOM[1]), (snap) => {
-          if (snap.exists()) {
-            const d = snap.data();
-            state.students = d.students || state.students;
-            state.messages = d.messages || state.messages;
-            state.exam = d.exam || state.exam;
-            saveState();
-            render();
-          }
-        });
-      } catch {
-        online = false;
-        btn.textContent = "⚠ خطای اتصال";
-      }
+    private fun listenOnlineStatus() {
+        FirebaseHelper.database.child("status").addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                students.forEachIndexed { index, user ->
+                    val status = snapshot.child(user.uid)
+                    val isOnline = status.child("isOnline").getValue(Boolean::class.java) ?: false
+                    students[index] = user.copy(isOnline = isOnline)
+                }
+                adapter.notifyDataSetChanged()
+            }
+            override fun onCancelled(error: DatabaseError) {}
+        })
     }
 
-    window.openCloudModal = function() {
-      const cfg = getSavedConfig();
-      document.getElementById("cfgJsonInput").value = cfg ? JSON.stringify(cfg, null, 2) : "";
-      document.getElementById("cloudModal").classList.remove("hidden");
-    };
-    window.closeCloudModal = function() {
-      document.getElementById("cloudModal").classList.add("hidden");
-    };
-    window.saveCloudConfig = function() {
-      const raw = document.getElementById("cfgJsonInput").value.trim();
-      const match = raw.match(/\{[\s\S]*\}/);
-      if (!match) return alert("JSON معتبر نیست.");
-      const cleaned = match[0].replace(/(\w+)\s*:/g, '"$1":').replace(/'/g, '"');
-      try {
-        const parsed = JSON.parse(cleaned);
-        if (!parsed.apiKey || !parsed.projectId) return alert("apiKey و projectId لازم است.");
-        localStorage.setItem(CFG_KEY, JSON.stringify(parsed));
-        closeCloudModal();
-        connectCloud();
-        syncAll();
-      } catch {
-        alert("فرمت تنظیمات درست نیست.");
-      }
-    };
-    window.clearCloudConfig = function() {
-      localStorage.removeItem(CFG_KEY);
-      closeCloudModal();
-      connectCloud();
-    };
-
-    function getSession() {
-      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); } catch { return null; }
+    private fun showStudentOptions(student: User) {
+        val options = arrayOf("امتحان آنلاین", "پیام", "مشاهده پروفایل")
+        AlertDialog.Builder(this)
+            .setTitle("${student.name} ${student.family}")
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> startLiveExamForStudent(student)
+                    1 -> {
+                        val intent = Intent(this, ChatActivity::class.java)
+                        intent.putExtra("receiverId", student.uid)
+                        intent.putExtra("receiverName", "${student.name} ${student.family}")
+                        startActivity(intent)
+                    }
+                    2 -> {
+                        val intent = Intent(this, ProfileActivity::class.java)
+                        intent.putExtra("userId", student.uid)
+                        startActivity(intent)
+                    }
+                }
+            }.show()
     }
 
-    window.setAuthMode = function(mode) {
-      ["login", "reg", "teacher"].forEach(m => {
-        document.getElementById("m" + m[0].toUpperCase() + m.slice(1)).classList.toggle("hidden", m !== mode);
-      });
-      document.getElementById("tLogin").className = mode === "login" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold text-zinc-300";
-      document.getElementById("tReg").className = mode === "reg" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold text-zinc-300";
-      document.getElementById("tTeacher").className = mode === "teacher" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold text-zinc-300";
-    };
-
-    window.pickRegPhoto = function(e) {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement("canvas");
-          c.width = 140; c.height = 140;
-          c.getContext("2d").drawImage(img, 0, 0, 140, 140);
-          regPhoto = c.toDataURL("image/jpeg", 0.72);
-          const p = document.getElementById("regPreview");
-          p.src = regPhoto;
-          p.classList.remove("hidden");
-        };
-        img.src = ev.target.result;
-      };
-      r.readAsDataURL(f);
-    };
-
-    window.registerStudent = async function() {
-      const name = document.getElementById("regName").value.trim();
-      const code = document.getElementById("regCode").value.trim() || String(Math.floor(100 + Math.random() * 899));
-      if (!name) return alert("نام را بنویسید.");
-      if (!regPhoto) return alert("عکس پروفایل اجباری است.");
-      const id = "st_" + code.replace(/[^a-zA-Z0-9_-]/g, "_");
-      state.students[id] = { id, name, code, photo: regPhoto, online: true, score: "-", effort: 0, stars: 0, badges: 0 };
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "student", studentId: id }));
-      await syncAll();
-    };
-
-    window.quickLogin = async function(id) {
-      if (!state.students[id]) return;
-      state.students[id].online = true;
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "student", studentId: id }));
-      await syncAll();
-    };
-
-    window.loginByCode = async function() {
-      const q = document.getElementById("quickCode").value.trim();
-      const found = Object.values(state.students).find(s => s.code === q || s.name === q);
-      if (!found) return alert("پیدا نشد.");
-      await window.quickLogin(found.id);
-    };
-
-    window.loginTeacher = function() {
-      const p = document.getElementById("teacherPass").value.trim();
-      if (p !== TEACHER_PASS) return alert("رمز معلم اشتباه است.");
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ role: "teacher" }));
-      render();
-    };
-
-    window.logoutApp = function() {
-      const s = getSession();
-      clearInterval(examInt);
-      examStamp = "";
-      localStorage.removeItem(SESSION_KEY);
-      if (s?.role === "student" && state.students[s.studentId]) {
-        state.students[s.studentId].online = false;
-        saveState();
-        if (online && db) setDoc(doc(db, ROOM[0], ROOM[1]), { students: state.students }, { merge: true }).catch(() => {});
-      }
-      render();
-    };
-
-    window.switchStudentTab = function(tab) {
-      document.getElementById("stTabPractice").classList.toggle("hidden", tab !== "practice");
-      document.getElementById("stTabChat").classList.toggle("hidden", tab !== "chat");
-      document.getElementById("navStPractice").className = tab === "practice" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300";
-      document.getElementById("navStChat").className = tab === "chat" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300";
-    };
-
-    window.switchTeacherTab = function(tab) {
-      document.getElementById("tcTabExam").classList.toggle("hidden", tab !== "exam");
-      document.getElementById("tcTabRoster").classList.toggle("hidden", tab !== "roster");
-      document.getElementById("tcTabChat").classList.toggle("hidden", tab !== "chat");
-      document.getElementById("navTcExam").className = tab === "exam" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300";
-      document.getElementById("navTcRoster").className = tab === "roster" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300";
-      document.getElementById("navTcChat").className = tab === "chat" ? "py-2 rounded-xl text-xs font-black bg-gold-400 text-black" : "py-2 rounded-xl text-xs font-bold bg-panel text-zinc-300";
-    };
-
-    function renderDigits() {
-      document.getElementById("tcDigits").innerHTML = [1,2,3,4,5,6,7,8,9].map(d =>
-        `<button onclick="toggleDigit(${d})" class="w-9 h-9 rounded-xl text-xs font-black ${focusDigits.includes(d) ? "bg-gold-400 text-black" : "bg-void text-zinc-400 border border-zinc-700"}">${d}</button>`
-      ).join("");
-    }
-    window.toggleDigit = function(d) {
-      if (focusDigits.includes(d)) { if (focusDigits.length > 1) focusDigits = focusDigits.filter(x => x !== d); }
-      else focusDigits.push(d);
-      renderDigits();
-    };
-
-    window.startExam = async function() {
-      state.exam = {
-        active: true,
-        title: document.getElementById("tcTitle").value.trim() || "آزمون ضرب",
-        count: Math.max(4, Math.min(25, parseInt(document.getElementById("tcCount").value, 10) || 10)),
-        duration: Math.max(20, Math.min(600, parseInt(document.getElementById("tcSec").value, 10) || 90)),
-        digits: [...focusDigits],
-        publishedAt: Date.now()
-      };
-      await syncAll();
-      alert("آزمون شروع شد.");
-    };
-    window.stopExam = async function() {
-      state.exam.active = false;
-      await syncAll();
-    };
-
-    function syncExam() {
-      const s = getSession();
-      const card = document.getElementById("stExamCard");
-      if (s?.role !== "student" || !state.exam?.active) {
-        card.classList.add("hidden"); clearInterval(examInt); examStamp = ""; return;
-      }
-      const stamp = String(state.exam.publishedAt);
-      if (examStamp === stamp) return;
-      examStamp = stamp;
-      card.classList.remove("hidden");
-      document.getElementById("stExamTitle").textContent = state.exam.title;
-      const digits = state.exam.digits?.length ? state.exam.digits : [1,2,3,4,5,6,7,8,9];
-      examQs = Array.from({ length: state.exam.count || 10 }, (_, i) => {
-        const a = digits[Math.floor(Math.random() * digits.length)];
-        const b = Math.floor(Math.random() * 9) + 1;
-        return { i, a, b, ans: a * b };
-      });
-      document.getElementById("stExamList").innerHTML = examQs.map(q =>
-        `<div class="flex items-center justify-between bg-void rounded-xl px-3 py-2 border border-zinc-800">
-          <span class="font-black text-gold-300 text-sm">${q.i+1}) ${q.a} × ${q.b} =</span>
-          <input id="eq_${q.i}" type="number" class="w-20 rounded-lg bg-panel border border-zinc-700 px-2 py-1 text-center font-bold text-white" />
-        </div>`
-      ).join("");
-      examSec = state.exam.duration || 90;
-      clearInterval(examInt);
-      examInt = setInterval(() => {
-        examSec--;
-        document.getElementById("stExamTimer").textContent = `${String(Math.floor(Math.max(0,examSec)/60)).padStart(2,"0")}:${String(Math.max(0,examSec)%60).padStart(2,"0")}`;
-        if (examSec <= 0) submitExam();
-      }, 1000);
+    private fun createLiveExam() {
+        val questions = mutableListOf&lt;Question&gt;()
+        repeat(5) {
+            val a = (1..9).random()
+            val b = (1..9).random()
+            questions.add(Question(a, b, a * b))
+        }
+        val examId = UUID.randomUUID().toString()
+        val exam = Exam(
+            examId = examId,
+            teacherId = FirebaseHelper.currentUserId(),
+            teacherName = "معلم",
+            title = "امتحان سریع ضرب",
+            questions = questions,
+            timeLimitSeconds = 25,
+            createdAt = System.currentTimeMillis(),
+            isLive = true,
+            targetStudentIds = students.map { it.uid },
+            status = "active"
+        )
+        FirebaseFirestore.getInstance().collection("exams").document(examId).set(exam)
+            .addOnSuccessListener {
+                Toast.makeText(this, "امتحان زنده ساخته شد!", Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, LiveExamActivity::class.java)
+                intent.putExtra("examId", examId)
+                intent.putExtra("isTeacher", true)
+                startActivity(intent)
+            }
     }
 
-    window.submitExam = async function() {
-      clearInterval(examInt);
-      const s = getSession();
-      const st = state.students[s?.studentId];
-      if (!st || !examQs.length) return;
-      let ok = 0;
-      examQs.forEach(q => { if (parseInt(document.getElementById("eq_"+q.i)?.value, 10) === q.ans) ok++; });
-      st.score = `${ok} از ${examQs.length}`;
-      examQs = []; examStamp = "";
-      document.getElementById("stExamCard").classList.add("hidden");
-      await syncAll();
-      alert(`نمره شما: ${st.score}`);
-    };
-
-    window.nextQ = function() {
-      const d = parseInt(document.getElementById("stDigit").value, 10);
-      const a = d > 0 ? d : Math.floor(Math.random() * 9) + 1;
-      const b = Math.floor(Math.random() * 9) + 1;
-      qPair = { a, b };
-      document.getElementById("stQText").textContent = `${a} × ${b} = ?`;
-      document.getElementById("stQAns").value = "";
-    };
-
-    window.checkQ = function() {
-      const v = parseInt(document.getElementById("stQAns").value, 10);
-      const msg = document.getElementById("stQMsg");
-      if (v === qPair.a * qPair.b) { msg.className = "text-xs font-bold text-emerald-400"; msg.textContent = "آفرین! درست بود."; }
-      else { msg.className = "text-xs font-bold text-rose-400"; msg.textContent = `درستش ${qPair.a * qPair.b} بود.`; }
-      nextQ();
-    };
-
-    window.reward = async function(id, kind) {
-      const st = state.students[id];
-      if (!st) return;
-      if (kind === "effort") st.effort = (st.effort || 0) + 1;
-      if (kind === "star") st.stars = (st.stars || 0) + 1;
-      if (kind === "badge") st.badges = (st.badges || 0) + 1;
-      await syncAll();
-    };
-
-    window.sendMsg = async function(role) {
-      const s = getSession();
-      const inp = document.getElementById(role === "teacher" ? "tcChatInp" : "stChatInp");
-      const text = inp.value.trim();
-      if (!text) return;
-      const sender = role === "teacher" ? "معلم" : (state.students[s?.studentId]?.name || "دانش‌آموز");
-      state.messages.push({ sender, role, text });
-      inp.value = "";
-      await syncAll();
-    };
-
-    window.copyReport = function() {
-      const lines = Object.values(state.students).map((st, i) =>
-        `${i+1}. ${st.name} (${st.code}) | نمره: ${st.score} | تلاش: ${st.effort||0} | ستاره: ${st.stars||0} | نشان: ${st.badges||0}`
-      );
-      const txt = lines.length ? lines.join("\n") : "دانش‌آموزی نیست.";
-      navigator.clipboard?.writeText(txt).catch(() => {});
-      alert(txt);
-    };
-
-    function render() {
-      const s = getSession();
-      const isStudent = s?.role === "student" && state.students[s.studentId];
-      const isTeacher = s?.role === "teacher";
-
-      document.getElementById("logoutBtn").classList.toggle("hidden", !isStudent && !isTeacher);
-      document.getElementById("authView").classList.toggle("hidden", isStudent || isTeacher);
-      document.getElementById("studentView").classList.toggle("hidden", !isStudent);
-      document.getElementById("teacherView").classList.toggle("hidden", !isTeacher);
-      document.getElementById("bottomNavStudent").classList.toggle("hidden", !isStudent);
-      document.getElementById("bottomNavTeacher").classList.toggle("hidden", !isTeacher);
-
-      const list = Object.values(state.students || {});
-      document.getElementById("avatarLoginGrid").innerHTML = list.length
-        ? list.map(st => `<button onclick="quickLogin('${st.id}')" class="bg-void border border-zinc-800 hover:border-gold-400 rounded-2xl p-2 text-center space-y-1">
-            <img src="${st.photo || 'icon-512.png'}" class="w-12 h-12 mx-auto rounded-xl object-cover border border-gold-400/40" />
-            <div class="text-[11px] font-bold text-white truncate">${st.name}</div>
-          </button>`).join("")
-        : `<p class="col-span-3 text-xs text-zinc-400 text-center py-4">هنوز کسی ثبت‌نام نکرده است.</p>`;
-
-      if (isStudent) {
-        const st = state.students[s.studentId];
-        document.getElementById("stImg").src = st.photo || "icon-512.png";
-        document.getElementById("stTitle").textContent = st.name;
-        document.getElementById("stMeta").textContent = `کد: ${st.code} | نمره: ${st.score || "-"}`;
-        document.getElementById("stEffort").textContent = st.effort || 0;
-        document.getElementById("stStar").textContent = st.stars || 0;
-        document.getElementById("stBadge").textContent = st.badges || 0;
-        syncExam();
-      }
-
-      if (isTeacher) {
-        renderDigits();
-        document.getElementById("tcStats").textContent = `${list.length} دانش‌آموز • ${list.filter(x => x.online).length} آنلاین`;
-        document.getElementById("tcRoster").innerHTML = list.length
-          ? list.map(st => `<div class="bg-void border border-zinc-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <img src="${st.photo || 'icon-512.png'}" class="w-11 h-11 rounded-xl object-cover border border-gold-400/40" />
-                <div>
-                  <div class="text-xs font-black text-white">${st.name} <span class="text-zinc-500 font-normal">(${st.code})</span></div>
-                  <div class="text-[11px] text-gold-300">نمره: ${st.score||"-"} | تلاش: ${st.effort||0} | ستاره: ${st.stars||0} | نشان: ${st.badges||0}</div>
-                </div>
-              </div>
-              <div class="flex gap-1">
-                <button onclick="reward('${st.id}','effort')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-black">+تلاش</button>
-                <button onclick="reward('${st.id}','star')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-gold-400 text-black">+ستاره</button>
-                <button onclick="reward('${st.id}','badge')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-400 text-black">+نشان</button>
-              </div>
-            </div>`).join("")
-          : `<p class="text-xs text-zinc-400 text-center py-3">هنوز دانش‌آموزی نیست.</p>`;
-      }
-
-      const chats = (state.messages || []).map(m =>
-        `<div class="bg-panel rounded-xl px-3 py-1.5"><b class="text-gold-400">${m.sender}:</b> ${m.text}</div>`
-      ).join("") || `<p class="text-zinc-500 text-center py-4">پیامی نیست.</p>`;
-      document.getElementById("stChatBox").innerHTML = chats;
-      document.getElementById("tcChatBox").innerHTML = chats;
+    private fun startLiveExamForStudent(student: User) {
+        val questions = mutableListOf&lt;Question&gt;()
+        repeat(5) {
+            val a = (1..9).random()
+            val b = (1..9).random()
+            questions.add(Question(a, b, a * b))
+        }
+        val examId = UUID.randomUUID().toString()
+        val exam = Exam(
+            examId = examId,
+            teacherId = FirebaseHelper.currentUserId(),
+            title = "امتحان اختصاصی",
+            questions = questions,
+            timeLimitSeconds = 30,
+            createdAt = System.currentTimeMillis(),
+            isLive = true,
+            targetStudentIds = listOf(student.uid),
+            status = "active"
+        )
+        FirebaseFirestore.getInstance().collection("exams").document(examId).set(exam)
+        val intent = Intent(this, LiveExamActivity::class.java)
+        intent.putExtra("examId", examId)
+        intent.putExtra("isTeacher", true)
+        startActivity(intent)
     }
 
-    if (localStorage.getItem("bamani_teacher_fast") === "1") {
-      document.getElementById("teacherFast").checked = true;
+    override fun onResume() {
+        super.onResume()
+        FirebaseHelper.setOnlineStatus(true)
     }
-    document.getElementById("teacherFast").addEventListener("change", (e) => {
-      localStorage.setItem("bamani_teacher_fast", e.target.checked ? "1" : "0");
-    });
 
-    connectCloud();
-    nextQ();
-    render();
-  </script>
+    override fun onPause() {
+        super.onPause()
+        FirebaseHelper.setOnlineStatus(false)
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 18 ==================== -->
+<div class="file" id="f18">
+  <div class="file-header" onclick="toggle(this)">
+    <span>18. ui/teacher/StudentAdapter.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.ui.teacher
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.multiplication.online.databinding.ItemStudentBinding
+import com.multiplication.online.models.User
+
+class StudentAdapter(
+    private val list: List&lt;User&gt;,
+    private val onClick: (User) -> Unit
+) : RecyclerView.Adapter&lt;StudentAdapter.ViewHolder&gt;() {
+
+    inner class ViewHolder(val binding: ItemStudentBinding) : RecyclerView.ViewHolder(binding.root)
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val binding = ItemStudentBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return ViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val student = list[position]
+        holder.binding.tvName.text = "${student.name} ${student.family}"
+        holder.binding.tvStatus.text = if (student.isOnline) "آنلاین" else "آفلاین"
+        holder.binding.tvStatus.setTextColor(
+            if (student.isOnline) 0xFF00E676.toInt() else 0xFFFF5252.toInt()
+        )
+        holder.binding.root.setOnClickListener { onClick(student) }
+    }
+
+    override fun getItemCount() = list.size
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 19 ==================== -->
+<div class="file" id="f19">
+  <div class="file-header" onclick="toggle(this)">
+    <span>19. res/layout/activity_teacher_main.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/black"
+    android:padding="16dp"&gt;
+
+    &lt;LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"&gt;
+
+        &lt;TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="پنل معلم"
+            android:textSize="22sp"
+            android:textColor="@color/yellow_primary"
+            android:textStyle="bold"/&gt;
+
+        &lt;ImageButton
+            android:id="@+id/btnProfile"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_myplaces"
+            android:background="?attr/selectableItemBackgroundBorderless"/&gt;
+
+        &lt;ImageButton
+            android:id="@+id/btnLogout"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_lock_power_off"
+            android:background="?attr/selectableItemBackgroundBorderless"/&gt;
+    &lt;/LinearLayout&gt;
+
+    &lt;TextView
+        android:id="@+id/tvStudentCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="تعداد دانش‌آموزان: 0"
+        android:textColor="@color/text_secondary"
+        android:layout_marginTop="8dp"/&gt;
+
+    &lt;Button
+        android:id="@+id/btnCreateExam"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="ساخت امتحان زنده برای همه"
+        android:textColor="@color/black"
+        android:backgroundTint="@color/yellow_primary"
+        android:layout_marginTop="16dp"
+        android:textStyle="bold"/&gt;
+
+    &lt;TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="لیست دانش‌آموزان"
+        android:textColor="@color/yellow_primary"
+        android:textSize="16sp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="8dp"/&gt;
+
+    &lt;androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvStudents"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/&gt;
+&lt;/LinearLayout&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 20 ==================== -->
+<div class="file" id="f20">
+  <div class="file-header" onclick="toggle(this)">
+    <span>20. res/layout/item_student.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="12dp"
+    android:background="@drawable/bg_item"
+    android:layout_marginBottom="8dp"
+    android:gravity="center_vertical"&gt;
+
+    &lt;TextView
+        android:id="@+id/tvName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textColor="@color/white"
+        android:textSize="16sp"/&gt;
+
+    &lt;TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="13sp"/&gt;
+&lt;/LinearLayout&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 21 ==================== -->
+<div class="file" id="f21">
+  <div class="file-header" onclick="toggle(this)">
+    <span>21. ui/student/StudentMainActivity.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.ui.student
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.multiplication.online.databinding.ActivityStudentMainBinding
+import com.multiplication.online.models.Exam
+import com.multiplication.online.ui.chat.ChatActivity
+import com.multiplication.online.ui.exam.LiveExamActivity
+import com.multiplication.online.ui.profile.ProfileActivity
+import com.multiplication.online.utils.FirebaseHelper
+import com.google.firebase.firestore.FirebaseFirestore
+
+class StudentMainActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityStudentMainBinding
+    private val exams = mutableListOf&lt;Exam&gt;()
+    private lateinit var adapter: ExamAdapter
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityStudentMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        adapter = ExamAdapter(exams) { exam ->
+            val intent = Intent(this, LiveExamActivity::class.java)
+            intent.putExtra("examId", exam.examId)
+            intent.putExtra("isTeacher", false)
+            startActivity(intent)
+        }
+        binding.rvExams.layoutManager = LinearLayoutManager(this)
+        binding.rvExams.adapter = adapter
+
+        listenForLiveExams()
+
+        binding.btnPractice.setOnClickListener { startPractice() }
+        binding.btnProfile.setOnClickListener {
+            startActivity(Intent(this, ProfileActivity::class.java))
+        }
+        binding.btnChatTeacher.setOnClickListener {
+            FirebaseFirestore.getInstance().collection("users")
+                .whereEqualTo("role", "teacher")
+                .limit(1)
+                .get()
+                .addOnSuccessListener { snap ->
+                    if (!snap.isEmpty) {
+                        val teacher = snap.documents[0]
+                        val intent = Intent(this, ChatActivity::class.java)
+                        intent.putExtra("receiverId", teacher.id)
+                        intent.putExtra("receiverName", 
+                            "${teacher.getString("name")} ${teacher.getString("family")}")
+                        startActivity(intent)
+                    }
+                }
+        }
+        binding.btnLogout.setOnClickListener {
+            FirebaseHelper.setOnlineStatus(false)
+            FirebaseHelper.auth.signOut()
+            finish()
+        }
+    }
+
+    private fun listenForLiveExams() {
+        val uid = FirebaseHelper.currentUserId()
+        FirebaseFirestore.getInstance().collection("exams")
+            .whereEqualTo("status", "active")
+            .addSnapshotListener { snapshot, _ ->
+                exams.clear()
+                snapshot?.documents?.forEach { doc ->
+                    val exam = doc.toObject(Exam::class.java)
+                    if (exam != null && (exam.targetStudentIds.isEmpty() || 
+                        exam.targetStudentIds.contains(uid))) {
+                        exams.add(exam)
+                    }
+                }
+                adapter.notifyDataSetChanged()
+            }
+    }
+
+    private fun startPractice() {
+        val questions = mutableListOf&lt;com.multiplication.online.models.Question&gt;()
+        repeat(10) {
+            val a = (1..9).random()
+            val b = (1..9).random()
+            questions.add(com.multiplication.online.models.Question(a, b, a * b))
+        }
+        val intent = Intent(this, LiveExamActivity::class.java)
+        intent.putExtra("isPractice", true)
+        intent.putExtra("practiceQuestions", 
+            ArrayList(questions.map { "${it.a}x${it.b}=${it.correctAnswer}" }))
+        startActivity(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        FirebaseHelper.setOnlineStatus(true)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        FirebaseHelper.setOnlineStatus(false)
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 22 ==================== -->
+<div class="file" id="f22">
+  <div class="file-header" onclick="toggle(this)">
+    <span>22. ui/student/ExamAdapter.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.ui.student
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.multiplication.online.databinding.ItemExamBinding
+import com.multiplication.online.models.Exam
+
+class ExamAdapter(
+    private val list: List&lt;Exam&gt;,
+    private val onClick: (Exam) -> Unit
+) : RecyclerView.Adapter&lt;ExamAdapter.ViewHolder&gt;() {
+
+    inner class ViewHolder(val binding: ItemExamBinding) : RecyclerView.ViewHolder(binding.root)
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        val binding = ItemExamBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return ViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val exam = list[position]
+        holder.binding.tvTitle.text = exam.title
+        holder.binding.tvTime.text = "زمان هر سؤال: ${exam.timeLimitSeconds} ثانیه"
+        holder.binding.root.setOnClickListener { onClick(exam) }
+    }
+
+    override fun getItemCount() = list.size
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 23 ==================== -->
+<div class="file" id="f23">
+  <div class="file-header" onclick="toggle(this)">
+    <span>23. res/layout/activity_student_main.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/black"
+    android:padding="16dp"&gt;
+
+    &lt;LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"&gt;
+
+        &lt;TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="پنل دانش‌آموز"
+            android:textSize="22sp"
+            android:textColor="@color/yellow_primary"
+            android:textStyle="bold"/&gt;
+
+        &lt;ImageButton
+            android:id="@+id/btnProfile"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_myplaces"
+            android:background="?attr/selectableItemBackgroundBorderless"/&gt;
+
+        &lt;ImageButton
+            android:id="@+id/btnLogout"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_lock_power_off"
+            android:background="?attr/selectableItemBackgroundBorderless"/&gt;
+    &lt;/LinearLayout&gt;
+
+    &lt;Button
+        android:id="@+id/btnPractice"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="تمرین شخصی ضرب"
+        android:textColor="@color/black"
+        android:backgroundTint="@color/yellow_primary"
+        android:layout_marginTop="16dp"
+        android:textStyle="bold"/&gt;
+
+    &lt;Button
+        android:id="@+id/btnChatTeacher"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="پیام به معلم"
+        android:textColor="@color/black"
+        android:backgroundTint="@color/yellow_dark"
+        android:layout_marginTop="8dp"/&gt;
+
+    &lt;TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="امتحانات زنده"
+        android:textColor="@color/yellow_primary"
+        android:textSize="16sp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="8dp"/&gt;
+
+    &lt;androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvExams"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/&gt;
+&lt;/LinearLayout&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 24 ==================== -->
+<div class="file" id="f24">
+  <div class="file-header" onclick="toggle(this)">
+    <span>24. res/layout/item_exam.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/bg_item"
+    android:layout_marginBottom="8dp"&gt;
+
+    &lt;TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:textStyle="bold"/&gt;
+
+    &lt;TextView
+        android:id="@+id/tvTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        android:layout_marginTop="4dp"/&gt;
+&lt;/LinearLayout&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 25 ==================== -->
+<div class="file" id="f25">
+  <div class="file-header" onclick="toggle(this)">
+    <span>25. ui/exam/LiveExamActivity.kt (کامل)</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.ui.exam
+
+import android.os.Bundle
+import android.os.CountDownTimer
+import android.view.View
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.multiplication.online.databinding.ActivityLiveExamBinding
+import com.multiplication.online.models.Exam
+import com.multiplication.online.models.ExamResult
+import com.multiplication.online.models.Question
+import com.multiplication.online.utils.FirebaseHelper
+import com.google.firebase.firestore.FirebaseFirestore
+import java.util.UUID
+
+class LiveExamActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityLiveExamBinding
+    private var questions = listOf&lt;Question&gt;()
+    private var currentIndex = 0
+    private var score = 0
+    private var timer: CountDownTimer? = null
+    private var timeLimit = 30
+    private var examId = ""
+    private var isTeacher = false
+    private var isPractice = false
+    private val userAnswers = mutableListOf&lt;Int&gt;()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityLiveExamBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        examId = intent.getStringExtra("examId") ?: ""
+        isTeacher = intent.getBooleanExtra("isTeacher", false)
+        isPractice = intent.getBooleanExtra("isPractice", false)
+
+        if (isPractice) {
+            val qStrings = intent.getStringArrayListExtra("practiceQuestions") ?: arrayListOf()
+            questions = qStrings.map {
+                val parts = it.split("x", "=")
+                Question(parts[0].toInt(), parts[1].toInt(), parts[2].toInt())
+            }
+            timeLimit = 40
+            startExam()
+        } else {
+            loadExam()
+        }
+
+        binding.btnSubmit.setOnClickListener { checkAnswer() }
+    }
+
+    private fun loadExam() {
+        FirebaseFirestore.getInstance().collection("exams").document(examId)
+            .get()
+            .addOnSuccessListener { doc ->
+                val exam = doc.toObject(Exam::class.java)
+                if (exam != null) {
+                    questions = exam.questions
+                    timeLimit = exam.timeLimitSeconds
+                    if (isTeacher) {
+                        binding.tvQuestion.text = "شما معلم هستید\nامتحان برای دانش‌آموزان ارسال شد"
+                        binding.etAnswer.visibility = View.GONE
+                        binding.btnSubmit.visibility = View.GONE
+                        binding.tvTimer.visibility = View.GONE
+                    } else {
+                        startExam()
+                    }
+                }
+            }
+    }
+
+    private fun startExam() {
+        if (questions.isEmpty()) {
+            Toast.makeText(this, "سؤالی وجود ندارد", Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
+        showQuestion()
+    }
+
+    private fun showQuestion() {
+        if (currentIndex >= questions.size) {
+            finishExam()
+            return
+        }
+        val q = questions[currentIndex]
+        binding.tvQuestion.text = "${q.a} × ${q.b} = ?"
+        binding.tvProgress.text = "سؤال ${currentIndex + 1} از ${questions.size}"
+        binding.etAnswer.text.clear()
+        startTimer()
+    }
+
+    private fun startTimer() {
+        timer?.cancel()
+        binding.tvTimer.text = timeLimit.toString()
+        timer = object : CountDownTimer(timeLimit * 1000L, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                binding.tvTimer.text = (millisUntilFinished / 1000).toString()
+            }
+            override fun onFinish() {
+                userAnswers.add(-1) // زمان تمام شد
+                currentIndex++
+                showQuestion()
+            }
+        }.start()
+    }
+
+    private fun checkAnswer() {
+        timer?.cancel()
+        val answerText = binding.etAnswer.text.toString().trim()
+        val answer = answerText.toIntOrNull() ?: -1
+        userAnswers.add(answer)
+        if (answer == questions[currentIndex].correctAnswer) {
+            score++
+        }
+        currentIndex++
+        showQuestion()
+    }
+
+    private fun finishExam() {
+        binding.tvQuestion.text = "تمام شد!\nنمره شما: $score از ${questions.size}"
+        binding.etAnswer.visibility = View.GONE
+        binding.btnSubmit.visibility = View.GONE
+        binding.tvTimer.visibility = View.GONE
+        binding.tvProgress.text = "نتیجه نهایی"
+
+        if (!isPractice && !isTeacher) {
+            val result = ExamResult(
+                resultId = UUID.randomUUID().toString(),
+                examId = examId,
+                studentId = FirebaseHelper.currentUserId(),
+                score = score,
+                total = questions.size,
+                answers = userAnswers,
+                timestamp = System.currentTimeMillis()
+            )
+            FirebaseFirestore.getInstance().collection("results").document(result.resultId)
+                .set(result)
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        timer?.cancel()
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 26 ==================== -->
+<div class="file" id="f26">
+  <div class="file-header" onclick="toggle(this)">
+    <span>26. res/layout/activity_live_exam.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/black"
+    android:padding="24dp"
+    android:gravity="center"&gt;
+
+    &lt;TextView
+        android:id="@+id/tvProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp"
+        android:layout_marginBottom="16dp"/&gt;
+
+    &lt;TextView
+        android:id="@+id/tvTimer"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:gravity="center"
+        android:text="30"
+        android:textSize="28sp"
+        android:textColor="@color/black"
+        android:textStyle="bold"
+        android:background="@drawable/bg_edittext"
+        android:layout_marginBottom="32dp"/&gt;
+
+    &lt;TextView
+        android:id="@+id/tvQuestion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="۷ × ۸ = ?"
+        android:textSize="42sp"
+        android:textColor="@color/yellow_primary"
+        android:textStyle="bold"
+        android:layout_marginBottom="40dp"/&gt;
+
+    &lt;EditText
+        android:id="@+id/etAnswer"
+        android:layout_width="200dp"
+        android:layout_height="64dp"
+        android:hint="پاسخ"
+        android:inputType="number"
+        android:gravity="center"
+        android:textSize="24sp"
+        android:background="@drawable/bg_edittext"
+        android:textColor="@color/white"
+        android:textColorHint="@color/text_secondary"
+        android:layout_marginBottom="24dp"/&gt;
+
+    &lt;Button
+        android:id="@+id/btnSubmit"
+        android:layout_width="200dp"
+        android:layout_height="56dp"
+        android:text="ثبت پاسخ"
+        android:textColor="@color/black"
+        android:backgroundTint="@color/yellow_primary"
+        android:textStyle="bold"/&gt;
+&lt;/LinearLayout&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 27 ==================== -->
+<div class="file" id="f27">
+  <div class="file-header" onclick="toggle(this)">
+    <span>27. ui/chat/ChatActivity.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.ui.chat
+
+import android.os.Bundle
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.multiplication.online.databinding.ActivityChatBinding
+import com.multiplication.online.models.Message
+import com.multiplication.online.utils.FirebaseHelper
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
+import java.util.UUID
+
+class ChatActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityChatBinding
+    private val messages = mutableListOf&lt;Message&gt;()
+    private lateinit var adapter: MessageAdapter
+    private var receiverId = ""
+    private var receiverName = ""
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityChatBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        receiverId = intent.getStringExtra("receiverId") ?: ""
+        receiverName = intent.getStringExtra("receiverName") ?: ""
+
+        binding.tvTitle.text = receiverName
+
+        adapter = MessageAdapter(messages, FirebaseHelper.currentUserId())
+        binding.rvMessages.layoutManager = LinearLayoutManager(this).apply {
+            stackFromEnd = true
+        }
+        binding.rvMessages.adapter = adapter
+
+        listenMessages()
+
+        binding.btnSend.setOnClickListener {
+            val text = binding.etMessage.text.toString().trim()
+            if (text.isNotEmpty()) {
+                sendMessage(text)
+                binding.etMessage.text.clear()
+            }
+        }
+    }
+
+    private fun listenMessages() {
+        val myId = FirebaseHelper.currentUserId()
+        FirebaseFirestore.getInstance().collection("messages")
+            .orderBy("timestamp", Query.Direction.ASCENDING)
+            .addSnapshotListener { snapshot, _ ->
+                messages.clear()
+                snapshot?.documents?.forEach { doc ->
+                    val msg = doc.toObject(Message::class.java)
+                    if (msg != null && 
+                        ((msg.senderId == myId && msg.receiverId == receiverId) ||
+                         (msg.senderId == receiverId && msg.receiverId == myId))) {
+                        messages.add(msg)
+                    }
+                }
+                adapter.notifyDataSetChanged()
+                if (messages.isNotEmpty()) {
+                    binding.rvMessages.scrollToPosition(messages.size - 1)
+                }
+            }
+    }
+
+    private fun sendMessage(text: String) {
+        val msg = Message(
+            messageId = UUID.randomUUID().toString(),
+            senderId = FirebaseHelper.currentUserId(),
+            senderName = "من",
+            receiverId = receiverId,
+            text = text,
+            timestamp = System.currentTimeMillis()
+        )
+        FirebaseFirestore.getInstance().collection("messages").document(msg.messageId)
+            .set(msg)
+    }
+}
+
+class MessageAdapter(
+    private val list: List&lt;Message&gt;,
+    private val myId: String
+) : androidx.recyclerview.widget.RecyclerView.Adapter&lt;MessageAdapter.VH&gt;() {
+
+    class VH(val tv: android.widget.TextView) : androidx.recyclerview.widget.RecyclerView.ViewHolder(tv)
+
+    override fun onCreateViewHolder(parent: android.view.ViewGroup, viewType: Int): VH {
+        val tv = android.widget.TextView(parent.context)
+        tv.setPadding(24, 16, 24, 16)
+        tv.textSize = 15f
+        return VH(tv)
+    }
+
+    override fun onBindViewHolder(holder: VH, position: Int) {
+        val msg = list[position]
+        holder.tv.text = msg.text
+        if (msg.senderId == myId) {
+            holder.tv.setBackgroundColor(0xFFFFD600.toInt())
+            holder.tv.setTextColor(0xFF121212.toInt())
+        } else {
+            holder.tv.setBackgroundColor(0xFF2C2C2C.toInt())
+            holder.tv.setTextColor(0xFFFFFFFF.toInt())
+        }
+    }
+
+    override fun getItemCount() = list.size
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 28 ==================== -->
+<div class="file" id="f28">
+  <div class="file-header" onclick="toggle(this)">
+    <span>28. res/layout/activity_chat.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/black"&gt;
+
+    &lt;TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center"
+        android:textColor="@color/yellow_primary"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:background="#1E1E1E"/&gt;
+
+    &lt;androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMessages"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="12dp"/&gt;
+
+    &lt;LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        android:background="#1E1E1E"&gt;
+
+        &lt;EditText
+            android:id="@+id/etMessage"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:hint="پیام بنویسید..."
+            android:background="@drawable/bg_edittext"
+            android:padding="12dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/text_secondary"/&gt;
+
+        &lt;Button
+            android:id="@+id/btnSend"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="ارسال"
+            android:textColor="@color/black"
+            android:backgroundTint="@color/yellow_primary"
+            android:layout_marginStart="8dp"/&gt;
+    &lt;/LinearLayout&gt;
+&lt;/LinearLayout&gt;</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 29 ==================== -->
+<div class="file" id="f29">
+  <div class="file-header" onclick="toggle(this)">
+    <span>29. ui/profile/ProfileActivity.kt</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>package com.multiplication.online.ui.profile
+
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import com.multiplication.online.databinding.ActivityProfileBinding
+import com.multiplication.online.utils.FirebaseHelper
+import com.google.firebase.firestore.FirebaseFirestore
+
+class ProfileActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityProfileBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityProfileBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        val userId = intent.getStringExtra("userId") ?: FirebaseHelper.currentUserId()
+
+        FirebaseFirestore.getInstance().collection("users").document(userId)
+            .get()
+            .addOnSuccessListener { doc ->
+                binding.tvName.text = "${doc.getString("name")} ${doc.getString("family")}"
+                binding.tvRole.text = if (doc.getString("role") == "teacher") "معلم" else "دانش‌آموز"
+                binding.tvExams.text = "تعداد امتحانات: ${doc.getLong("totalExams") ?: 0}"
+                binding.tvCorrect.text = "پاسخ صحیح: ${doc.getLong("correctAnswers") ?: 0}"
+                binding.tvWrong.text = "پاسخ غلط: ${doc.getLong("wrongAnswers") ?: 0}"
+            }
+
+        // نتایج امتحانات
+        FirebaseFirestore.getInstance().collection("results")
+            .whereEqualTo("studentId", userId)
+            .get()
+            .addOnSuccessListener { snap ->
+                val sb = StringBuilder()
+                snap.documents.forEach { doc ->
+                    val score = doc.getLong("score") ?: 0
+                    val total = doc.getLong("total") ?: 0
+                    sb.append("نمره: $score از $total\n")
+                }
+                binding.tvResults.text = if (sb.isNotEmpty()) sb.toString() else "هنوز نتیجه‌ای ثبت نشده"
+            }
+    }
+}</pre>
+  </div>
+</div>
+
+<!-- ==================== FILE 30 ==================== -->
+<div class="file" id="f30">
+  <div class="file-header" onclick="toggle(this)">
+    <span>30. res/layout/activity_profile.xml</span>
+    <button class="copy-btn" onclick="copyCode(event, this)">کپی</button>
+  </div>
+  <div class="file-content">
+<pre>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    android:padding="24dp"&gt;
+
+    &lt;LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"&gt;
+
+        &lt;TextView
+            android:id="@+id/tvName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="24sp"
+            android:textColor="@color/yellow_primary"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp"/&gt;
+
+        &lt;TextView
+            android:id="@+id/tvRole"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="24dp"/&gt;
+
+        &lt;TextView
+            android:id="@+id/tvExams"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/&gt;
+
+        &lt;TextView
+            android:id="@+id/tvCorrect"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/green_online"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/&gt;
+
+        &lt;TextView
+            android:id="@+id/tvWrong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/red_offline"
+            android:textSize="16sp"
+            android:layout_marginBottom="24dp"/&gt;
+
+        &lt;TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="نتایج امتحانات:"
+            android:textColor="@color/yellow_primary"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"/&gt;
+
+        &lt;TextView
+            android:id="@+id/tvResults"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textSize="14sp"/&gt;
+    &lt;/LinearLayout&gt;
+&lt;/ScrollView&gt;</pre>
+  </div>
+</div>
+
+<script>
+function toggle(header) {
+  const content = header.nextElementSibling;
+  content.classList.toggle('open');
+}
+function copyCode(e, btn) {
+  e.stopPropagation();
+  const pre = btn.closest('.file').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = 'کپی شد!';
+    setTimeout(() => btn.textContent = 'کپی', 1500);
+  });
+}
+// باز کردن همه فایل‌ها به صورت پیش‌فرض بسته است
+</script>
+
 </body>
 </html>
